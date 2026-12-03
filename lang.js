@@ -25,6 +25,12 @@
       }
     }
 
+    // Sync browser tab title with the active language <title data-lang="...">
+    var activeTitle = document.querySelector('head title[data-lang="' + lang + '"]');
+    if (activeTitle && activeTitle.textContent) {
+      document.title = activeTitle.textContent;
+    }
+
     var selects = document.querySelectorAll('#lang-switch');
     for (var j = 0; j < selects.length; j++) {
       selects[j].value = lang;
@@ -39,7 +45,8 @@
 
   // Dark mode toggle
   document.addEventListener('click', function(e) {
-    if (e.target && e.target.id === 'dark-toggle') {
+    var btn = e.target && (e.target.id === 'dark-toggle' ? e.target : e.target.closest && e.target.closest('#dark-toggle'));
+    if (btn) {
       var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
       if (isDark) {
         document.documentElement.removeAttribute('data-theme');
@@ -48,7 +55,7 @@
         document.documentElement.setAttribute('data-theme', 'dark');
         localStorage.setItem(DARK_KEY, 'true');
       }
-      e.target.textContent = isDark ? '🌙' : '☀️';
+      btn.textContent = isDark ? '🌙' : '☀️';
     }
   });
 
@@ -60,13 +67,30 @@
     }
   }
 
+  function highlightActiveNav() {
+    var path = window.location.pathname || '';
+    var file = path.split('/').pop() || 'index.html';
+    if (path.indexOf('/blog/') !== -1) {
+      file = 'blog.html';
+    }
+    var links = document.querySelectorAll('.page-nav a[href]');
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute('href').replace(/^\.\.\//, '');
+      if (href === file) {
+        links[i].classList.add('active-page');
+      }
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function() {
     applyLang(current);
     updateDarkBtn();
+    highlightActiveNav();
   });
 
   if (document.readyState !== 'loading') {
     applyLang(current);
     updateDarkBtn();
+    highlightActiveNav();
   }
 })();

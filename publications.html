@@ -7,75 +7,195 @@
 <title data-lang="fr">Publications — Nicolas MAGNE TANG</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title data-lang="es">Publicaciones — Nicolas MAGNE TANG</title>
-<meta name="description" content="Research publications and patents by Nicolas MAGNE TANG — Li-ion battery modeling, ohmic drop compensation, battery state estimation.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script>if(localStorage.getItem("portfolio-dark")==="true")document.documentElement.setAttribute("data-theme","dark")</script>
-<style>
-:root{--accent:#0d9488;--accent-dark:#0f766e;--text:#18181b;--text-muted:#525252;--text-light:#a3a3a3;--bg:#fafaf9;--bg-alt:#f5f5f4;--surface:#ffffff;--border:#e5e4e2;--border-light:#f0efed;--font-sans:'Inter',system-ui,-apple-system,sans-serif;--font-serif:'Source Serif 4',Georgia,'Times New Roman',serif;--radius-lg:14px;--radius-md:10px;--radius-full:9999px;--shadow-sm:0 1px 3px rgba(0,0,0,.06);--shadow-md:0 4px 6px -1px rgba(0,0,0,.05);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.06)}[data-theme="dark"]{--accent:#14b8a6;--accent-dark:#0d9488;--text:#fafaf9;--text-muted:#a3a3a3;--text-light:#737373;--bg:#0a0a0a;--bg-alt:#171717;--surface:#171717;--border:#262626;--border-light:#1f1f1f;--shadow-sm:0 1px 3px rgba(0,0,0,.4);--shadow-md:0 4px 6px -1px rgba(0,0,0,.5);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.5)}[data-theme="dark"] .page-nav{background:rgba(10,10,10,.85)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.7}
-.container{max-width:780px;margin:0 auto;padding:0 24px}
-.page-nav{display:flex;justify-content:center;gap:2rem;padding:1rem 0;border-bottom:1px solid var(--border);background:rgba(250,250,249,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
-.page-nav a{font-size:.85rem;font-weight:500;color:var(--text-muted);text-decoration:none;transition:color .2s}
-.page-nav a:hover{color:var(--accent)}
-.page-header{padding:3rem 0 2rem;text-align:center}
-.page-header h1{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;letter-spacing:-.03em;margin-bottom:.35rem}
-.page-header p{font-family:var(--font-serif);font-size:1rem;color:var(--text-muted)}
-.pub-item{padding:1.5rem 0;border-bottom:1px solid var(--border-light)}
-.pub-item:last-child{border-bottom:none}
-.pub-tag{display:inline-block;font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.35rem}
-.pub-title{font-size:1rem;font-weight:600;letter-spacing:-.01em;margin-bottom:.25rem;line-height:1.4}
-.pub-authors{font-size:.85rem;color:var(--text-muted);margin-bottom:.15rem}
-.pub-journal{font-family:var(--font-serif);font-size:.82rem;color:var(--text-light);font-style:italic;margin-bottom:.35rem}
-.pub-links{display:flex;gap:.75rem}
-.pub-links a{font-size:.8rem;color:var(--accent);text-decoration:none;font-weight:500}
-.pub-links a:hover{text-decoration:underline}
-.footer{padding:2rem 0;text-align:center;border-top:1px solid var(--border)}
-.footer p{font-size:.8rem;color:var(--text-light)}
-.footer a{color:var(--accent);text-decoration:none}
-[data-lang]{display:none}[data-lang].active{display:block}span[data-lang].active{display:inline}.dark-toggle{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:2px 4px;line-height:1;transition:transform.2s}
-.dark-toggle:hover{transform:scale(1.15)}
-.lang-select{font-size:.8rem;padding:.25rem .5rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;font-family:var(--font-sans)}
-@media(max-width:768px){.page-nav{gap:1rem;flex-wrap:wrap}}
-@media print{@page{margin:.5in}body{font-size:9pt;color:#000}.page-nav{display:none}.pub-item{padding:.75rem 0}}
-</style>
+<meta name="description" content="Research publications, patents, and technical articles by Nicolas MAGNE TANG — Li-ion battery modeling, ohmic drop compensation, BMS state estimation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');if(localStorage.getItem('portfolio-dark')==='true')document.documentElement.setAttribute('data-theme','dark')</script>
 </head>
 <body>
 <nav class="page-nav">
-  <a href="index.html" data-lang="en">Home</a><a href="index.html" data-lang="fr">Accueil</a><a href="index.html" data-lang="es">Inicio</a>
-  <a href="experience.html" data-lang="en">Experience</a><a href="experience.html" data-lang="fr">Expérience</a><a href="experience.html" data-lang="es">Experiencia</a>
-  <a href="publications.html" data-lang="en">Publications</a><a href="publications.html" data-lang="fr">Publications</a><a href="publications.html" data-lang="es">Publicaciones</a>
-  <a href="projects.html" data-lang="en">Projects</a><a href="projects.html" data-lang="fr">Projets</a><a href="projects.html" data-lang="es">Proyectos</a>
-  <a href="interests.html" data-lang="en">Interests</a><a href="interests.html" data-lang="fr">Intérêts</a><a href="interests.html" data-lang="es">Intereses</a>
-  <select class="lang-select" id="lang-switch"><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option></select><button id="dark-toggle" class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
+  <input type="checkbox" id="nav-check" class="nav-check" aria-label="Menu">
+  <a class="nav-brand" href="index.html">N. Magne Tang <span class="brand-sub">· BMS / PFS</span></a>
+  <label class="nav-burger" for="nav-check" aria-label="Menu"><span></span><span></span><span></span></label>
+  <div class="nav-links">
+    <a href="index.html" data-lang="en">Home</a><a href="index.html" data-lang="fr">Accueil</a><a href="index.html" data-lang="es">Inicio</a>
+    <a href="experience.html" data-lang="en">Experience</a><a href="experience.html" data-lang="fr">Expérience</a><a href="experience.html" data-lang="es">Experiencia</a>
+    <a href="publications.html" class="active-page" data-lang="en">Publications</a><a href="publications.html" class="active-page" data-lang="fr">Publications</a><a href="publications.html" class="active-page" data-lang="es">Publicaciones</a>
+    <a href="projects.html" data-lang="en">Projects</a><a href="projects.html" data-lang="fr">Projets</a><a href="projects.html" data-lang="es">Proyectos</a>
+    <a href="interests.html" data-lang="en">Interests</a><a href="interests.html" data-lang="fr">Intérêts</a><a href="interests.html" data-lang="es">Intereses</a>
+    </div>
+  <div class="nav-controls">
+    <select class="lang-select" id="lang-switch" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option></select>
+    <button id="dark-toggle" class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
+  </div>
 </nav>
-<header class="page-header"><div class="container"><h1 data-lang="en">Publications</h1><h1 data-lang="fr">Publications</h1><h1 data-lang="es">Publicaciones</h1><p data-lang="en">Research output and intellectual property</p><p data-lang="fr">Travaux de recherche et propriété intellectuelle</p><p data-lang="es">Resultados de investigación y propiedad intelectual</p></div></header>
-<section class="container">
 
-<div class="pub-item">
-  <div class="pub-tag">Patent</div>
-  <div class="pub-title">Method for estimating a state of charge of a battery from a discharge voltage curve</div>
-  <div class="pub-authors">Christine Lefrou, Céline Decaux, Pierre-Xavier Thivel, <strong>Nicolas MAGNE TANG</strong></div>
-  <div class="pub-journal">French Patent — Fr 2006555</div>
-  <div class="pub-links"><span style="font-size:.8rem;color:var(--text-light)">Filed 2020 · Granted 2022</span></div>
+<header class="page-header">
+  <div class="container">
+    <p class="section-label"><span data-lang="en">Publications &amp; Patents</span><span data-lang="fr">Publications &amp; Brevets</span><span data-lang="es">Publicaciones y Patentes</span></p>
+    <h1 data-lang="en">Publications &amp; Patents</h1>
+    <h1 data-lang="fr">Publications &amp; Brevets</h1>
+    <h1 data-lang="es">Publicaciones y Patentes</h1>
+    <p data-lang="en">Peer-reviewed journals, industrial patents, doctoral dissertation, and conference papers</p>
+    <p data-lang="fr">Articles scientifiques à comité de lecture, brevets industriels, thèse de doctorat et conférences</p>
+    <p data-lang="es">Artículos científicos arbitrados, patentes industriales, tesis doctoral y congresos</p>
+  </div>
+</header>
+
+<section class="section">
+<div class="container">
+
+<div class="orcid-strip">
+  <span>ORCID:</span>
+  <a href="https://orcid.org/0000-0001-9875-4035" target="_blank" rel="noopener">0000-0001-9875-4035 ↗</a>
 </div>
 
-<div class="pub-item">
-  <div class="pub-tag">Ph.D. Thesis</div>
-  <div class="pub-title">Exploration et modélisation des performances des batteries Li-ion lors de décharges utilisant la compensation de chute ohmique</div>
-  <div class="pub-authors"><strong>Nicolas MAGNE TANG</strong></div>
-  <div class="pub-journal">University Grenoble Alpes, 2022</div>
-  <div class="pub-links"><a href="https://theses.fr/2022GRALI067" target="_blank">theses.fr</a></div>
+<!-- GROUP 1: BATTERY & ELECTROCHEMISTRY -->
+<div class="pub-group">
+  <div class="pub-group-title" data-lang="en">Battery Modeling, Diagnostics &amp; Patents</div>
+  <div class="pub-group-title" data-lang="fr">Modélisation Batterie, Diagnostic &amp; Brevets</div>
+  <div class="pub-group-title" data-lang="es">Modelado de Baterías, Diagnóstico y Patentes</div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">Industrial Patent</span><span data-lang="fr">Brevet Industriel</span><span data-lang="es">Patente Industrial</span></div>
+    <div class="pub-title">Method for diagnosing a battery and associated monitoring method</div>
+    <div class="pub-sub">Procédé de diagnostic d’une batterie et procédé de contrôle associé</div>
+    <div class="pub-authors">Christine Lefrou, Céline Decaux, Pierre-Xavier Thivel, <strong>Nicolas MAGNE TANG</strong></div>
+    <div class="pub-journal">INPI Filing Fr 2006555 · Published FR 3125922 B1 &amp; WIPO WO 2023/006505 A1</div>
+    <div class="pub-links">
+      <a href="https://www.lens.org/020-370-914-813-950" target="_blank" rel="noopener"><span data-lang="en">Patent record (FR 3125922 B1) →</span><span data-lang="fr">Fiche brevet (FR 3125922 B1) →</span><span data-lang="es">Registro de patente (FR 3125922 B1) →</span></a>
+      <a href="https://www.lens.org/157-675-845-041-533" target="_blank" rel="noopener">WO 2023/006505 A1 →</a>
+      <span class="pub-meta-note"><span data-lang="en">Filed 2020 · Granted 2023</span><span data-lang="fr">Déposé 2020 · Délivré 2023</span><span data-lang="es">Presentada 2020 · Concedida 2023</span></span>
+    </div>
+  </div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">Journal Article</span><span data-lang="fr">Article de Revue</span><span data-lang="es">Artículo de Revista</span></div>
+    <div class="pub-title">Exploring the Discharge Performance of Li-ion Batteries Using Ohmic Drop Compensation</div>
+    <div class="pub-authors"><strong>Nicolas MAGNE-TANG</strong>, Céline Decaux, Pierre-Xavier Thivel, Christine Lefrou</div>
+    <div class="pub-journal">Batteries (MDPI), Vol. 9, Issue 9, 451 · September 2023</div>
+    <div class="pub-links">
+      <a href="https://doi.org/10.3390/batteries9090451" target="_blank" rel="noopener">DOI: 10.3390/batteries9090451 →</a>
+      <span class="pub-meta-note">ISSN 2313-0105 · Open Access</span>
+    </div>
+  </div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">Conference Paper / Abstract</span><span data-lang="fr">Communication Scientifique</span><span data-lang="es">Comunicación Científica</span></div>
+    <div class="pub-title">Increasing Battery Performance with Ohmic Drop Compensation for an Electric Drone</div>
+    <div class="pub-authors"><strong>Nicolas MAGNE TANG</strong>, Céline Decaux, Pierre-Xavier Thivel, Christine Lefrou</div>
+    <div class="pub-journal">ECS Meeting Abstracts, Vol. MA2023-02, 2410 · The Electrochemical Society (2023)</div>
+    <div class="pub-links">
+      <a href="https://doi.org/10.1149/MA2023-022410mtgabs" target="_blank" rel="noopener">DOI: 10.1149/MA2023-022410mtgabs →</a>
+    </div>
+  </div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">Ph.D. Dissertation</span><span data-lang="fr">Thèse de Doctorat</span><span data-lang="es">Tesis Doctoral</span></div>
+    <div class="pub-title">Exploration et modélisation des performances des batteries Li-ion lors de décharges utilisant la compensation de chute ohmique</div>
+    <div class="pub-sub">Exploration and modeling of Li-ion battery discharge performance using ohmic drop compensation</div>
+    <div class="pub-authors"><strong>Nicolas MAGNE TANG</strong></div>
+    <div class="pub-journal">Université Grenoble Alpes — LEPMI / Grenoble INP · Defended October 2022</div>
+    <div class="pub-links">
+      <a href="https://theses.fr/2022GRALI067" target="_blank" rel="noopener">theses.fr (2022GRALI067) →</a>
+      <a href="https://github.com/nicomagnet/template_UGA_manuscrit_ENG" target="_blank" rel="noopener"><span data-lang="en">UGA LaTeX Template →</span><span data-lang="fr">Modèle LaTeX UGA →</span><span data-lang="es">Plantilla LaTeX UGA →</span></a>
+    </div>
+  </div>
 </div>
 
-<div class="pub-item">
-  <div class="pub-tag">Award</div>
-  <div class="pub-title">Dropi Alone — Ground Ozone Leaf Injury Analysis</div>
-  <div class="pub-authors"><strong>Nicolas MAGNE TANG</strong> (team of 5)</div>
-  <div class="pub-journal">NASA International Space Apps Challenge — Local Winner Ecuador, Global Nominee</div>
-  <div class="pub-links"><a href="https://2015.spaceappschallenge.org/project/dropi-alone/" target="_blank">View project</a></div>
+<!-- GROUP 2: UAV PROPULSION, INSTRUMENTATION & REMOTE SENSING -->
+<div class="pub-group">
+  <div class="pub-group-title" data-lang="en">UAV Systems, Propulsion &amp; Embedded Instrumentation</div>
+  <div class="pub-group-title" data-lang="fr">Systèmes UAV, Propulsion &amp; Instrumentation Embarquée</div>
+  <div class="pub-group-title" data-lang="es">Sistemas UAV, Propulsión e Instrumentación Embebida</div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">Conference Paper</span><span data-lang="fr">Article de Conférence</span><span data-lang="es">Artículo de Congreso</span></div>
+    <div class="pub-title">Design point analysis of a distributed propulsion system with boundary layer ingestion implemented in UAVs for agriculture in the Andean region</div>
+    <div class="pub-authors"><strong>Nicolas MAGNE TANG</strong> et al.</div>
+    <div class="pub-journal">52nd AIAA/SAE/ASEE Joint Propulsion Conference · July 2016</div>
+    <div class="pub-links">
+      <a href="https://doi.org/10.2514/6.2016-4806" target="_blank" rel="noopener">AIAA 2016-4806 →</a>
+      <span class="pub-meta-note">Scopus EID: 2-s2.0-84983490354</span>
+    </div>
+  </div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">IEEE Conference Paper</span><span data-lang="fr">Article de Conférence IEEE</span><span data-lang="es">Artículo de Congreso IEEE</span></div>
+    <div class="pub-title">Open source multispectral camera array for vegetation analysis</div>
+    <div class="pub-authors"><strong>Nicolas MAGNE TANG</strong> et al.</div>
+    <div class="pub-journal">2015 IEEE Chilean Conference on Electrical, Electronics Engineering, Information and Communication Technologies (CHILECON)</div>
+    <div class="pub-links">
+      <a href="https://doi.org/10.1109/Chilecon.2015.7404676" target="_blank" rel="noopener">DOI: 10.1109/Chilecon.2015.7404676 →</a>
+    </div>
+  </div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">IEEE Conference Paper</span><span data-lang="fr">Article de Conférence IEEE</span><span data-lang="es">Artículo de Congreso IEEE</span></div>
+    <div class="pub-title">Multispectral NDVI aerial image system for vegetation analysis by using a consumer camera</div>
+    <div class="pub-authors"><strong>Nicolas MAGNE TANG</strong> et al.</div>
+    <div class="pub-journal">2014 IEEE International Autumn Meeting on Power, Electronics and Computing (ROPEC)</div>
+    <div class="pub-links">
+      <a href="https://doi.org/10.1109/ROPEC.2014.7036302" target="_blank" rel="noopener">DOI: 10.1109/ROPEC.2014.7036302 →</a>
+    </div>
+  </div>
 </div>
 
+<!-- GROUP 3: HONORS & AWARDS -->
+<div class="pub-group">
+  <div class="pub-group-title" data-lang="en">Honors &amp; Awards</div>
+  <div class="pub-group-title" data-lang="fr">Distinctions &amp; Prix</div>
+  <div class="pub-group-title" data-lang="es">Distinciones y Premios</div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">International Award</span><span data-lang="fr">Prix International</span><span data-lang="es">Premio Internacional</span></div>
+    <div class="pub-title">Dropi Alone — Ground Ozone Leaf Injury Analysis</div>
+    <div class="pub-authors"><strong>Nicolas MAGNE TANG</strong> <span data-lang="en">(team of 5)</span><span data-lang="fr">(équipe de 5)</span><span data-lang="es">(equipo de 5)</span></div>
+    <div class="pub-journal">NASA International Space Apps Challenge 2015 — Local Winner (Quito, Ecuador) &amp; Global Nominee</div>
+    <div class="pub-links">
+      <a href="https://2015.spaceappschallenge.org/project/dropi-alone/" target="_blank" rel="noopener"><span data-lang="en">View NASA project →</span><span data-lang="fr">Voir le projet NASA →</span><span data-lang="es">Ver proyecto NASA →</span></a>
+    </div>
+  </div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">National Research Award</span><span data-lang="fr">Prix National de Recherche</span><span data-lang="es">Premio Nacional de Investigación</span></div>
+    <div class="pub-title">First Place in Innovation in TICs — II National University Student Research Contest</div>
+    <div class="pub-sub">Galardón Nacional de Investigación Universitaria 2014 — Primer Lugar en Innovación en TICs</div>
+    <div class="pub-authors"><strong>Nicolas MAGNE TANG</strong></div>
+    <div class="pub-journal">Escuela Politécnica Nacional · Ecuador, 2014</div>
+  </div>
+</div>
+
+<!-- GROUP 4: TECHNICAL WRITING -->
+<div class="pub-group">
+  <div class="pub-group-title" data-lang="en">Technical Writing &amp; Engineering Notes</div>
+  <div class="pub-group-title" data-lang="fr">Articles Techniques &amp; Notes d'Ingénierie</div>
+  <div class="pub-group-title" data-lang="es">Artículos Técnicos y Notas de Ingeniería</div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">Technical Article</span><span data-lang="fr">Article Technique</span><span data-lang="es">Artículo Técnico</span></div>
+    <div class="pub-title">Euro 7 and GTR-EVE: Battery Durability Is a System Requirement, Not a Test</div>
+    <div class="pub-sub"><span data-lang="en">Why UN GTR No. 22 (80%/70%) and EU 2024/1257 Euro 7 (80%/72%) diverge, how SOCE differs from SOH, and why compliance is won in requirements traceability and dispersion modeling.</span><span data-lang="fr">Pourquoi l'UN GTR n° 22 (80 %/70 %) et Euro 7 UE 2024/1257 (80 %/72 %) divergent, la différence entre SOCE et SOH, et pourquoi la conformité se joue dans les exigences et la dispersion.</span><span data-lang="es">Por qué difieren UN GTR n.º 22 (80 %/70 %) y Euro 7 UE 2024/1257 (80 %/72 %), cómo se distingue SOCE de SOH y por qué el cumplimiento se define en los requisitos y la dispersión.</span></div>
+    <div class="pub-links">
+      <span class="pub-meta-note"><span data-lang="en">In progress</span><span data-lang="fr">En cours</span><span data-lang="es">En curso</span></span>
+      <span class="pub-meta-note">9 min · 2026</span>
+    </div>
+  </div>
+
+  <div class="pub-item">
+    <div class="pub-tag"><span data-lang="en">Technical Article</span><span data-lang="fr">Article Technique</span><span data-lang="es">Artículo Técnico</span></div>
+    <div class="pub-title">EIS-Based SOH Estimation: What Impedance Can and Cannot Tell You</div>
+    <div class="pub-sub"><span data-lang="en">Frequency bands (100 kHz to mHz), feature correlation with SOH, frequency subset optimization (0.6–18 Hz), and honest onboard BMS limitations.</span><span data-lang="fr">Bandes de fréquence (100 kHz au mHz), corrélation avec le SOH, optimisation des fréquences (0,6–18 Hz) et limites réelles d'embarquabilité BMS.</span><span data-lang="es">Bandas de frecuencia (100 kHz a mHz), correlación con SOH, optimización de frecuencias (0,6–18 Hz) y límites reales en un BMS embarcado.</span></div>
+    <div class="pub-links">
+      <span class="pub-meta-note"><span data-lang="en">In progress</span><span data-lang="fr">En cours</span><span data-lang="es">En curso</span></span>
+      <span class="pub-meta-note">8 min · 2026</span>
+    </div>
+  </div>
+</div>
+
+</div>
 </section>
 <footer class="footer"><div class="container"><p>© 2026 Nicolas MAGNE TANG — <a href="index.html" data-lang="en">Back to Home</a><a href="index.html" data-lang="fr">Retour à l'accueil</a><a href="index.html" data-lang="es">Volver al Inicio</a></p></div></footer>
 

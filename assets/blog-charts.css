@@ -1,0 +1,573 @@
+/* ==========================================================================
+   blog-charts.css — chrome for the interactive blog figures.
+   Every colour resolves through --bc-* variables set at runtime from the
+   page theme, with neutral fallbacks, so a later palette change flows through
+   without touching this file. No layout or colour is hardcoded per theme.
+   ========================================================================== */
+
+.bc {
+  --bc-font: var(--font-sans, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif);
+  --bc-mono: var(--font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
+  /* Fallback chain used when JS has not run yet: chart-specific tokens first,
+     then the page palette, then neutral defaults. JS overwrites these inline
+     with the values it reads from the live theme. */
+  --bc-accent: var(--chart-accent, var(--accent, #b4530f));
+  --bc-accent-strong: var(--chart-accent-strong, var(--accent-dark, #8a3e0b));
+  --bc-text: var(--chart-text, var(--text, #18181b));
+  --bc-muted: var(--chart-muted, var(--text-muted, #525252));
+  --bc-faint: var(--chart-faint, var(--text-light, #a3a3a3));
+  --bc-border: var(--chart-border, var(--border, #e5e4e2));
+  --bc-border-light: var(--chart-border-light, var(--border-light, #f0efed));
+  --bc-surface: var(--chart-surface, var(--surface, #ffffff));
+  --bc-bg: var(--chart-bg, var(--bg-alt, #f5f5f4));
+  position: relative;
+  display: block;
+  font-family: var(--bc-font);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--bc-text, #18181b);
+  -webkit-font-smoothing: antialiased;
+}
+
+.bc *,
+.bc *::before,
+.bc *::after { box-sizing: border-box; }
+
+/* Article prose sets `.prose p` margins; keep chart paragraphs neutral. */
+.bc p { margin: 0; }
+
+/* ------------------------------- header -------------------------------- */
+
+.bc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  margin-bottom: 10px;
+}
+
+.bc-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.bc-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ------------------------------- buttons ------------------------------- */
+
+.bc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--bc-border, #e5e4e2);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bc-surface, #ffffff);
+  color: var(--bc-text, #18181b);
+  font-family: var(--bc-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.bc-btn:hover {
+  border-color: var(--bc-accent, #b4530f);
+  color: var(--bc-accent, #b4530f);
+}
+
+.bc-btn:active { transform: translateY(1px); }
+
+.bc-btn:focus-visible {
+  outline: 2px solid var(--bc-accent, #b4530f);
+  outline-offset: 2px;
+}
+
+.bc-icon {
+  width: 32px;
+  padding: 4px 0;
+  font-size: 14px;
+}
+
+.bc-reset { font-size: 10.5px; }
+
+.bc-play {
+  padding: 4px 12px;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+}
+
+.bc-play[aria-pressed="true"] {
+  border-color: var(--bc-accent, #b4530f);
+  color: var(--bc-accent, #b4530f);
+}
+
+/* -------------------------------- chips -------------------------------- */
+
+.bc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--bc-border, #e5e4e2);
+  border-radius: var(--radius-full, 9999px);
+  background: var(--bc-surface, #ffffff);
+  color: var(--bc-text, #18181b);
+  font-family: var(--bc-mono);
+  font-size: 10.5px;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.bc-chip:hover { border-color: var(--bc-accent, #b4530f); }
+
+.bc-chip:focus-visible {
+  outline: 2px solid var(--bc-accent, #b4530f);
+  outline-offset: 2px;
+}
+
+.bc-chip.is-off { opacity: 0.45; }
+
+.bc-swatch {
+  display: inline-block;
+  width: 18px;
+  height: 0;
+  border-top: 2px solid var(--bc-muted, #525252);
+  flex: 0 0 auto;
+}
+
+.bc-swatch-bol { border-top-style: dashed; }
+
+.bc-swatch-aged { border-top: 2px solid var(--bc-accent, #b4530f); }
+
+.bc-chip.is-off .bc-swatch { border-top-color: var(--bc-faint, #a3a3a3); }
+
+.bc-chip-label { white-space: nowrap; }
+
+/* -------------------------------- plot --------------------------------- */
+
+.bc-plot {
+  position: relative;
+  max-width: none;
+}
+
+.bc-svg {
+  display: block;
+  overflow: visible;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  border-radius: var(--radius-xs, 2px);
+}
+
+.bc-nyq-svg { cursor: crosshair; }
+.bc-vc-svg { cursor: grab; touch-action: pan-x pan-y; }
+.bc-svg.is-dragging { cursor: grabbing; }
+
+.bc-svg:focus { outline: none; }
+
+.bc-svg:focus-visible {
+  outline: 2px solid var(--bc-accent, #b4530f);
+  outline-offset: -2px;
+}
+
+/* ------------------------------ tooltip -------------------------------- */
+
+.bc-tooltip {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  min-width: 124px;
+  max-width: 200px;
+  padding: 7px 9px;
+  border: 1px solid var(--bc-border, #e5e4e2);
+  border-radius: var(--radius-xs, 2px);
+  background: var(--bc-surface, #ffffff);
+  color: var(--bc-text, #18181b);
+  font-family: var(--bc-mono);
+  font-size: 10.5px;
+  line-height: 1.45;
+  pointer-events: none;
+}
+
+.bc-tooltip[hidden] { display: none; }
+
+.bc-tt-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.bc-tt-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--bc-muted, #525252);
+  flex: 0 0 auto;
+}
+
+.bc-tt-dot-aged { background: var(--bc-accent, #b4530f); }
+
+.bc-tt-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.bc-tt-k { color: var(--bc-faint, #a3a3a3); }
+
+.bc-tt-v {
+  color: var(--bc-text, #18181b);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------ readout -------------------------------- */
+
+.bc-readout {
+  display: block;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--bc-border-light, #f0efed);
+}
+
+.bc-ro-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 0;
+}
+
+.bc-ro-grid[hidden] { display: none; }
+
+.bc-ro-idle {
+  margin: 0;
+  font-family: var(--bc-mono);
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: var(--bc-muted, #525252);
+}
+
+.bc-ro-idle[hidden] { display: none; }
+
+.bc-ro-item {
+  flex: 1 1 96px;
+  min-width: 0;
+  padding-right: 12px;
+}
+
+.bc-ro-k {
+  display: block;
+  font-family: var(--bc-mono);
+  font-size: 9px;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--bc-faint, #a3a3a3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-ro-v {
+  display: block;
+  font-family: var(--bc-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--bc-text, #18181b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bc-hint {
+  margin-top: 5px;
+  font-family: var(--bc-mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: var(--bc-faint, #a3a3a3);
+}
+
+/* ---------------------------- nyquist svg ------------------------------ */
+
+.bc-svg text { font-family: var(--font-mono, ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace); }
+
+.bc-tick {
+  font-size: 9.5px;
+  fill: var(--bc-muted, #525252);
+  font-variant-numeric: tabular-nums;
+}
+
+.bc-axis-title {
+  font-size: 10px;
+  fill: var(--bc-muted, #525252);
+  letter-spacing: 0.03em;
+}
+
+.bc-grid {
+  stroke: var(--bc-border, #e5e4e2);
+  stroke-width: 1;
+  opacity: 0.7;
+  shape-rendering: crispEdges;
+}
+
+.bc-axis {
+  stroke: var(--bc-muted, #525252);
+  stroke-width: 1;
+  opacity: 0.85;
+  shape-rendering: crispEdges;
+}
+
+.bc-origin { fill: var(--bc-muted, #525252); }
+
+.bc-curve {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bc-curve-bol {
+  stroke: var(--bc-muted, #525252);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 4;
+  opacity: 0.8;
+}
+
+.bc-curve-aged {
+  stroke: var(--bc-accent, #b4530f);
+  stroke-width: 2;
+}
+
+.bc-band-ribbon {
+  fill: none;
+  stroke: var(--bc-accent, #b4530f);
+  stroke-width: 14;
+  opacity: 0.11;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bc-band-label {
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  fill: var(--bc-accent, #b4530f);
+}
+
+.bc-marker {
+  fill: var(--bc-accent, #b4530f);
+  stroke: var(--bc-surface, #ffffff);
+  stroke-width: 2;
+}
+
+.bc-marker-halo {
+  fill: var(--bc-accent, #b4530f);
+  opacity: 0.18;
+}
+
+.bc-hover-line {
+  stroke: var(--bc-muted, #525252);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  opacity: 0.6;
+  shape-rendering: crispEdges;
+}
+
+.bc-hover-dot {
+  fill: var(--bc-surface, #ffffff);
+  stroke: var(--bc-accent, #b4530f);
+  stroke-width: 2;
+}
+
+/* ----------------------------- v-cycle svg ----------------------------- */
+
+.bc-vc-node { cursor: pointer; }
+
+.bc-vc-node-box {
+  fill: var(--bc-surface, #ffffff);
+  /* Elevated card surface: a touch of the text colour lifts the card off the
+     figure background in both themes (where --surface can equal --bg-alt). */
+  fill: color-mix(in srgb, var(--bc-surface, #ffffff) 92%, var(--bc-text, #18181b) 8%);
+  stroke: var(--bc-border, #e5e4e2);
+  stroke: color-mix(in srgb, var(--bc-border, #e5e4e2) 78%, var(--bc-text, #18181b) 22%);
+  stroke-width: 1.2;
+  transition: stroke 0.15s ease;
+}
+
+.bc-vc-node:hover .bc-vc-node-box {
+  stroke: var(--bc-muted, #525252);
+  stroke: color-mix(in srgb, var(--bc-border, #e5e4e2) 50%, var(--bc-text, #18181b) 50%);
+}
+
+/* The V-cycle geometry is computed in pixels by blog-charts.js, which also
+   pins each label's font-size inline; the sizes below mirror those values and
+   are fallbacks only. */
+.bc-vc-num {
+  font-size: 9px;
+  fill: var(--bc-faint, #a3a3a3);
+  fill: color-mix(in srgb, var(--bc-faint, #a3a3a3) 55%, var(--bc-text, #18181b) 45%);
+}
+
+.bc-vc-title {
+  font-size: 9.6px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  fill: var(--bc-text, #18181b);
+}
+
+.bc-vc-sub {
+  font-size: 8px;
+  fill: var(--bc-muted, #525252);
+  fill: color-mix(in srgb, var(--bc-muted, #525252) 60%, var(--bc-text, #18181b) 40%);
+}
+
+.bc-vc-node.is-active .bc-vc-node-box {
+  stroke: var(--bc-accent, #b4530f);
+  stroke-width: 1.8;
+}
+
+.bc-vc-node.is-active .bc-vc-title { fill: var(--bc-accent, #b4530f); }
+
+.bc-vc-link-line {
+  stroke: var(--bc-border, #e5e4e2);
+  stroke: color-mix(in srgb, var(--bc-border, #e5e4e2) 78%, var(--bc-text, #18181b) 22%);
+  stroke-width: 1.1;
+}
+
+.bc-vc-link-chev {
+  fill: var(--bc-border, #e5e4e2);
+  fill: color-mix(in srgb, var(--bc-border, #e5e4e2) 78%, var(--bc-text, #18181b) 22%);
+}
+
+.bc-vc-link.is-done .bc-vc-link-line {
+  stroke: var(--bc-muted, #525252);
+  opacity: 0.65;
+}
+
+.bc-vc-link.is-done .bc-vc-link-chev { fill: var(--bc-muted, #525252); }
+
+.bc-vc-link.is-active .bc-vc-link-line {
+  stroke: var(--bc-accent, #b4530f);
+  opacity: 1;
+}
+
+.bc-vc-link.is-active .bc-vc-link-chev { fill: var(--bc-accent, #b4530f); }
+
+.bc-vc-budget-box {
+  fill: none;
+  stroke: var(--bc-border, #e5e4e2);
+  stroke: color-mix(in srgb, var(--bc-border, #e5e4e2) 78%, var(--bc-text, #18181b) 22%);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+}
+
+.bc-vc-budget-title {
+  font-size: 9.2px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  fill: var(--bc-text, #18181b);
+}
+
+.bc-vc-budget-items {
+  font-size: 8.6px;
+  fill: var(--bc-muted, #525252);
+  fill: color-mix(in srgb, var(--bc-muted, #525252) 60%, var(--bc-text, #18181b) 40%);
+}
+
+.bc-vc-pulse-dot { fill: var(--bc-accent, #b4530f); }
+
+.bc-vc-pulse-halo {
+  fill: var(--bc-accent, #b4530f);
+  opacity: 0.2;
+}
+
+/* ---------------------------- v-cycle panel ---------------------------- */
+
+.bc-vc-progress {
+  min-width: 44px;
+  padding: 0 4px;
+  font-family: var(--bc-mono);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+  color: var(--bc-muted, #525252);
+  text-align: center;
+}
+
+.bc-vc-panel {
+  margin-top: 10px;
+  padding: 2px 0 2px 12px;
+  border-left: 2px solid var(--bc-border, #e5e4e2);
+}
+
+.bc .bc-vc-ptitle {
+  display: block;
+  margin-bottom: 3px;
+  font-family: var(--bc-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--bc-accent, #b4530f);
+}
+
+.bc-vc-pbody {
+  margin: 0;
+  font-family: var(--bc-font);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--bc-muted, #525252);
+}
+
+/* ----------------------------- responsive ------------------------------ */
+
+/* Defensive: keep a wide chart scrolling inside its own figure box rather
+   than widening the page. The page's .fig-box already does this; the rule is
+   a no-op when it is already applied. */
+.prose .fig-box:has(> .chart-mount) {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.chart-mount { max-width: none; }
+
+@media (max-width: 560px) {
+  .bc-btn { min-height: 34px; }
+  .bc-icon { width: 34px; }
+  .bc-ro-item { flex: 1 1 50%; }
+  .bc-vc-pbody { font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc *,
+  .bc *::before,
+  .bc *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .bc-tools,
+  .bc-legend,
+  .bc-hint,
+  .bc-tooltip { display: none !important; }
+}

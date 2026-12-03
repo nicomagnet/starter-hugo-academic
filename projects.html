@@ -8,96 +8,946 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title data-lang="es">Proyectos — Nicolas MAGNE TANG</title>
 <meta name="description" content="Technical projects by Nicolas MAGNE TANG — battery modeling, BMS, transportation monitoring, and more.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script>if(localStorage.getItem("portfolio-dark")==="true")document.documentElement.setAttribute("data-theme","dark")</script>
-<style>
-:root{--accent:#0d9488;--text:#18181b;--text-muted:#525252;--text-light:#a3a3a3;--bg:#fafaf9;--bg-alt:#f5f5f4;--surface:#ffffff;--border:#e5e4e2;--border-light:#f0efed;--font-sans:'Inter',system-ui,-apple-system,sans-serif;--font-serif:'Source Serif 4',Georgia,'Times New Roman',serif;--radius-lg:14px;--radius-md:10px;--shadow-md:0 4px 6px -1px rgba(0,0,0,.05);--shadow-lg:0 10px 15px -3px rgba(0,0,0,.06)}[data-theme="dark"]{--accent:#14b8a6;--accent-dark:#0d9488;--text:#fafaf9;--text-muted:#a3a3a3;--text-light:#737373;--bg:#0a0a0a;--bg-alt:#171717;--surface:#171717;--border:#262626;--border-light:#1f1f1f;--shadow-lg:0 10px 15px -3px rgba(0,0,0,.5)}[data-theme="dark"] .page-nav{background:rgba(10,10,10,.85)}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;line-height:1.7}
-.container{max-width:860px;margin:0 auto;padding:0 24px}
-.page-nav{display:flex;justify-content:center;gap:2rem;padding:1rem 0;border-bottom:1px solid var(--border);background:rgba(250,250,249,.85);backdrop-filter:blur(12px);position:sticky;top:0;z-index:100}
-.page-nav a{font-size:.85rem;font-weight:500;color:var(--text-muted);text-decoration:none;transition:color .2s}
-.page-nav a:hover{color:var(--accent)}
-.page-header{padding:3rem 0 2rem;text-align:center}
-.page-header h1{font-size:clamp(1.5rem,3vw,2rem);font-weight:700;letter-spacing:-.03em;margin-bottom:.35rem}
-.page-header p{font-family:var(--font-serif);font-size:1rem;color:var(--text-muted)}
-.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;padding-bottom:3rem}
-.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;transition:all .25s}
-.proj-card:hover{border-color:var(--accent);box-shadow:var(--shadow-lg);transform:translateY(-2px)}
-.proj-tag{font-size:.65rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:.4rem}
-.proj-card h3{font-size:.95rem;font-weight:600;margin-bottom:.35rem}
-.proj-card p{font-family:var(--font-serif);font-size:.85rem;color:var(--text-muted);line-height:1.65;margin-bottom:.5rem}
-.proj-links a{font-size:.8rem;color:var(--accent);text-decoration:none;font-weight:500}
-.proj-links a:hover{text-decoration:underline}
-.footer{padding:2rem 0;text-align:center;border-top:1px solid var(--border)}
-.footer p{font-size:.8rem;color:var(--text-light)}
-.footer a{color:var(--accent);text-decoration:none}
-[data-lang]{display:none}[data-lang].active{display:block}span[data-lang].active{display:inline}.dark-toggle{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:2px 4px;line-height:1;transition:transform.2s}
-.dark-toggle:hover{transform:scale(1.15)}
-.lang-select{font-size:.8rem;padding:.25rem .5rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);cursor:pointer;font-family:var(--font-sans)}
-@media(max-width:768px){.proj-grid{grid-template-columns:1fr}.page-nav{gap:.8rem;flex-wrap:wrap}}
-@media print{@page{margin:.5in}body{font-size:9pt;color:#000}.page-nav{display:none}.proj-card{padding:.5rem}}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js');if(localStorage.getItem('portfolio-dark')==='true')document.documentElement.setAttribute('data-theme','dark')</script>
 </head>
 <body>
 <nav class="page-nav">
-  <a href="index.html" data-lang="en">Home</a><a href="index.html" data-lang="fr">Accueil</a><a href="index.html" data-lang="es">Inicio</a>
-  <a href="experience.html" data-lang="en">Experience</a><a href="experience.html" data-lang="fr">Expérience</a><a href="experience.html" data-lang="es">Experiencia</a>
-  <a href="publications.html" data-lang="en">Publications</a><a href="publications.html" data-lang="fr">Publications</a><a href="publications.html" data-lang="es">Publicaciones</a>
-  <a href="projects.html" data-lang="en">Projects</a><a href="projects.html" data-lang="fr">Projets</a><a href="projects.html" data-lang="es">Proyectos</a>
-  <a href="interests.html" data-lang="en">Interests</a><a href="interests.html" data-lang="fr">Intérêts</a><a href="interests.html" data-lang="es">Intereses</a>
-  <select class="lang-select" id="lang-switch"><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option></select><button id="dark-toggle" class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
+  <input type="checkbox" id="nav-check" class="nav-check" aria-label="Menu">
+  <a class="nav-brand" href="index.html">N. Magne Tang <span class="brand-sub">· BMS / PFS</span></a>
+  <label class="nav-burger" for="nav-check" aria-label="Menu"><span></span><span></span><span></span></label>
+  <div class="nav-links">
+    <a href="index.html" data-lang="en">Home</a><a href="index.html" data-lang="fr">Accueil</a><a href="index.html" data-lang="es">Inicio</a>
+    <a href="experience.html" data-lang="en">Experience</a><a href="experience.html" data-lang="fr">Expérience</a><a href="experience.html" data-lang="es">Experiencia</a>
+    <a href="publications.html" data-lang="en">Publications</a><a href="publications.html" data-lang="fr">Publications</a><a href="publications.html" data-lang="es">Publicaciones</a>
+    <a href="projects.html" class="active-page" data-lang="en">Projects</a><a href="projects.html" class="active-page" data-lang="fr">Projets</a><a href="projects.html" class="active-page" data-lang="es">Proyectos</a>
+    <a href="interests.html" data-lang="en">Interests</a><a href="interests.html" data-lang="fr">Intérêts</a><a href="interests.html" data-lang="es">Intereses</a>
+    </div>
+  <div class="nav-controls">
+    <select class="lang-select" id="lang-switch" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option></select>
+    <button id="dark-toggle" class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
+  </div>
 </nav>
-<header class="page-header"><div class="container"><h1 data-lang="en">Projects</h1><h1 data-lang="fr">Projets</h1><h1 data-lang="es">Proyectos</h1><p data-lang="en">Technical work and engineering projects</p><p data-lang="fr">Travaux techniques et projets d'ingénierie</p><p data-lang="es">Trabajos técnicos y proyectos de ingeniería</p></div></header>
-<section class="container">
+<header class="page-header">
+  <div class="container">
+    <div class="section-label"><span data-lang="en">Engineering Projects</span><span data-lang="fr">Projets d'Ingénierie</span><span data-lang="es">Proyectos de Ingeniería</span></div>
+    <h1 data-lang="en">Projects</h1><h1 data-lang="fr">Projets</h1><h1 data-lang="es">Proyectos</h1>
+    <p data-lang="en">Technical work and engineering projects</p><p data-lang="fr">Travaux techniques et projets d'ing&eacute;nerie</p><p data-lang="es">Trabajos t&eacute;cnicos y proyectos de ingenier&iacute;a</p>
+  </div>
+</header>
+<section class="section">
+<div class="container">
 <div class="proj-grid">
 
 <div class="proj-card">
-  <div class="proj-tag">Battery Modeling</div>
-  <h3>Ohmic Drop Compensation Model</h3>
-  <p>Developed a novel mathematical model combining classical electrical approach with discharge curve shape analysis for Li-ion batteries. Validated across 4 NMC 18650 cell types at high discharge rates.</p>
-  <div class="proj-links"><span style="font-size:.8rem;color:var(--text-light)">MATLAB · Simulink</span></div>
+  <div class="proj-card-header">
+    <div class="focus-card-top">
+      <div class="proj-tag" data-lang="en">Battery Modeling</div><div class="proj-tag" data-lang="fr">Mod&eacute;lisation de Batteries</div><div class="proj-tag" data-lang="es">Modelado de Bater&iacute;as</div>
+      <span class="focus-num">01</span>
+    </div>
+    <h3 data-lang="en">Ohmic Drop Compensation Model</h3><h3 data-lang="fr">Mod&egrave;le de Compensation de Chute Ohmique</h3><h3 data-lang="es">Modelo de Compensaci&oacute;n de Ca&iacute;da &Oacute;hmica</h3>
+    <p data-lang="en">Developed a novel mathematical model combining classical electrical approach with discharge curve shape analysis for Li-ion batteries. Validated across 4 NMC 18650 cell types at high discharge rates.</p>
+    <p data-lang="fr">D&eacute;veloppement d'un nouveau mod&egrave;le math&eacute;matique combinant l'approche &eacute;lectrique classique et l'analyse de la forme de la courbe de d&eacute;charge pour les batteries Li-ion. Valid&eacute; sur 4 types de cellules NMC 18650 &agrave; forts taux de d&eacute;charge.</p>
+    <p data-lang="es">Desarrollo de un nuevo modelo matem&aacute;tico que combina el enfoque el&eacute;ctrico cl&aacute;sico con el an&aacute;lisis de la forma de la curva de descarga para bater&iacute;as Li-ion. Validado en 4 tipos de celdas NMC 18650 a altas tasas de descarga.</p>
+    <div class="proj-stat-strip">
+      <div class="proj-stat"><div class="proj-stat-number">+20%</div><div class="proj-stat-label"><span data-lang="en">Capacity improvement</span><span data-lang="fr">Am&eacute;lioration de capacit&eacute;</span><span data-lang="es">Mejora de capacidad</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">4</div><div class="proj-stat-label"><span data-lang="en">Cell types validated</span><span data-lang="fr">Types de cellules valid&eacute;s</span><span data-lang="es">Tipos de celdas validados</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">Fr 2006555</div><div class="proj-stat-label"><span data-lang="en">Patent</span><span data-lang="fr">Brevet</span><span data-lang="es">Patente</span></div></div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-lang="en">Tools &amp; Technologies</span><span data-lang="fr">Outils &amp; Technologies</span><span data-lang="es">Herramientas &amp; Tecnolog&iacute;as</span></div>
+      <div class="proj-section-body">
+        <div class="proj-tech-tags"><span class="proj-tech-tag">MATLAB</span><span class="proj-tech-tag">Simulink</span><span class="proj-tech-tag">Python</span><span class="proj-tech-tag">EC-Lab</span><span class="proj-tech-tag">Biologic/Arbin</span></div>
+      </div>
+    </div>
+    <div class="proj-expand-trigger">
+      <span data-lang="en">Read more</span><span data-lang="fr">En savoir plus</span><span data-lang="es">Leer m&aacute;s</span>
+      <svg class="proj-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+    </div>
+  </div>
+  <div class="proj-deep-dive"><div class="proj-deep-dive-inner"><div class="proj-deep-dive-content">
+<!-- Engineering diagram: inline SVG, theme-aware -->
+    <div class="proj-image-slot">
+      <svg viewBox="0 0 320 200" role="img" aria-labelledby="fig-odc-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig-odc-title">Discharge curve with and without ohmic drop compensation, and R0-R1C1 equivalent circuit</title>
+        <g font-family="Inter, system-ui, sans-serif">
+          <line x1="34" y1="130" x2="208" y2="130" stroke="var(--border)" stroke-width="1.2"/>
+          <line x1="34" y1="24" x2="34" y2="130" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="120" y="146" fill="var(--text-muted)" font-size="8" text-anchor="middle">Discharged capacity Q (Ah)</text>
+          <text x="12" y="77" fill="var(--text-muted)" font-size="8" text-anchor="middle" transform="rotate(-90 12 77)">Cell voltage (V)</text>
+          <path d="M34 34 C 62 38, 96 58, 122 84 S 160 120, 170 126" fill="none" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <path d="M34 34 C 72 38, 124 54, 156 82 S 196 120, 204 126" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+          <line x1="60" y1="18" x2="72" y2="18" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <text x="76" y="21" fill="var(--text-muted)" font-size="7.5">Standard</text>
+          <line x1="138" y1="18" x2="150" y2="18" stroke="var(--accent)" stroke-width="2.2"/>
+          <text x="154" y="21" fill="var(--accent)" font-size="7.5">ODC +20%</text>
+          <text x="240" y="166" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">R0&ndash;R1C1 ECM</text>
+          <text x="240" y="178" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Parametric circuit</text>
+          <text x="240" y="188" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">for BMS integration</text>
+          <line x1="22" y1="168" x2="22" y2="190" stroke="var(--text)" stroke-width="2"/>
+          <line x1="28" y1="173" x2="28" y2="185" stroke="var(--text)" stroke-width="2"/>
+          <line x1="28" y1="179" x2="46" y2="179" stroke="var(--text)" stroke-width="1.2"/>
+          <rect x="46" y="172" width="24" height="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
+          <text x="58" y="169" fill="var(--text-muted)" font-size="7" text-anchor="middle">R0</text>
+          <line x1="70" y1="179" x2="82" y2="179" stroke="var(--text)" stroke-width="1.2"/>
+          <circle cx="82" cy="179" r="1.8" fill="var(--text)"/>
+          <path d="M82 179V162H92" fill="none" stroke="var(--text)" stroke-width="1.2"/>
+          <rect x="92" y="155" width="26" height="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.3"/>
+          <text x="105" y="152" fill="var(--text-muted)" font-size="7" text-anchor="middle">R1</text>
+          <line x1="118" y1="162" x2="128" y2="162" stroke="var(--text)" stroke-width="1.2"/>
+          <line x1="128" y1="151" x2="128" y2="173" stroke="var(--accent)" stroke-width="1.6"/>
+          <line x1="133" y1="151" x2="133" y2="173" stroke="var(--accent)" stroke-width="1.6"/>
+          <line x1="133" y1="162" x2="148" y2="162" stroke="var(--text)" stroke-width="1.2"/>
+          <text x="130" y="147" fill="var(--text-muted)" font-size="7" text-anchor="middle">C1</text>
+          <path d="M82 179V194H148V179" fill="none" stroke="var(--text)" stroke-width="1.2"/>
+          <circle cx="148" cy="179" r="1.8" fill="var(--text)"/>
+          <line x1="148" y1="179" x2="164" y2="179" stroke="var(--text)" stroke-width="1.2"/>
+          <circle cx="164" cy="179" r="2.4" fill="none" stroke="var(--text)" stroke-width="1.2"/>
+        </g>
+      </svg>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-lang="en">Challenge</span><span data-lang="fr">D&eacute;fi</span><span data-lang="es">Desaf&iacute;o</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Li-ion batteries (LFP and NMC) exhibit significant voltage drop under high-current discharge, leading to inaccurate capacity measurements and suboptimal BMS performance. A fast, reliable characterization method was needed for small-scale electric mobility applications &mdash; specifically for e-bike and drone manufacturers.</p>
+        <p data-lang="fr">Les batteries Li-ion (LFP et NMC) pr&eacute;sentent une chute de tension significative sous d&eacute;charge &agrave; fort courant, entra&icirc;nant des mesures de capacit&eacute; inexactes et des performances BMS sous-optimales. Une m&eacute;thode de caract&eacute;risation rapide et fiable &eacute;tait n&eacute;cessaire pour les applications de mobilit&eacute; &eacute;lectrique &agrave; petite &eacute;chelle &mdash; notamment pour les fabricants de v&eacute;los &eacute;lectriques et de drones.</p>
+        <p data-lang="es">Las bater&iacute;as Li-ion (LFP y NMC) presentan una ca&iacute;da de tensi&oacute;n significativa bajo descarga de alta corriente, generando mediciones de capacidad inexactas y rendimiento sub&oacute;ptimo del BMS. Se necesitaba un m&eacute;todo de caracterizaci&oacute;n r&aacute;pido y confiable para aplicaciones de movilidad el&eacute;ctrica a peque&ntilde;a escala &mdash; espec&iacute;ficamente para fabricantes de bicicletas el&eacute;ctricas y drones.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-lang="en">My Role</span><span data-lang="fr">Mon R&ocirc;le</span><span data-lang="es">Mi Rol</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Lead researcher as Ph.D. candidate at LEPMI &mdash; Grenoble INP. Designed and executed the full experimental campaign, developed mathematical models, and bridged academic research with industrial applications through direct collaboration with e-bike and drone manufacturers.</p>
+        <p data-lang="fr">Chercheur principal en tant que doctorant au LEPMI &mdash; Grenoble INP. Con&ccedil;u et ex&eacute;cut&eacute; la campagne exp&eacute;rimentale compl&egrave;te, d&eacute;velopp&eacute; les mod&egrave;les math&eacute;matiques et fait le lien entre recherche acad&eacute;mique et applications industrielles en collaboration directe avec des fabricants.</p>
+        <p data-lang="es">Investigador principal como doctorando en LEPMI &mdash; Grenoble INP. Dise&ntilde;&eacute; y ejecut&eacute; la campa&ntilde;a experimental completa, desarroll&eacute; modelos matem&aacute;ticos y conect&eacute; la investigaci&oacute;n acad&eacute;mica con las aplicaciones industriales mediante colaboraci&oacute;n directa con fabricantes.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-lang="en">Approach</span><span data-lang="fr">Approche</span><span data-lang="es">Enfoque</span></div>
+      <div class="proj-section-body">
+        <ul class="proj-task-list">
+          <li data-lang="en">Defined and executed cycling, EIS, and differential capacity (dQ/dV) test protocols integrating ohmic drop compensation (ODC)</li>
+          <li data-lang="fr">D&eacute;fini et ex&eacute;cut&eacute; des protocoles de cyclage, EIS et analyse de capacit&eacute; diff&eacute;rentielle (dQ/dV) int&eacutegrant la compensation de chute ohmique (ODC)</li>
+          <li data-lang="es">Defin&iacute; y ejecut&eacute; protocolos de ciclado, EIS y an&aacute;lisis de capacidad diferencial (dQ/dV) integrando la compensaci&oacute;n de ca&iacute;da &oacute;hmica (ODC)</li>
+          <li data-lang="en">Evaluated battery aging under high-discharge conditions, implementing a fast-protocol ODC method that improved capacity measurement by 20%</li>
+          <li data-lang="fr">&Eacute;valu&eacute; le vieillissement des batteries sous d&eacute;charge &agrave; fort courant, impl&eacute;mentant une m&eacute;thode ODC &agrave; protocole rapide am&eacute;liorant la mesure de capacit&eacute; de 20 %</li>
+          <li data-lang="es">Evalu&eacute; el envejecimiento de bater&iacute;as bajo descarga de alta corriente, implementando un m&eacute;todo ODC de protocolo r&aacute;pido que mejor&oacute; la medici&oacute;n de capacidad en un 20 %</li>
+          <li data-lang="en">Built a parametric Equivalent Circuit Model (ECM) incorporating ODC effects, designed for BMS integration in drones and e-bikes</li>
+          <li data-lang="fr">D&eacute;velopp&eacute; un mod&egrave;le de circuit &eacute;quivalent (ECM) param&eacute;trique int&eacutegrant les effets ODC, con&ccedil;u pour l'int&eacute;gration BMS dans les drones et v&eacute;los &eacute;lectriques</li>
+          <li data-lang="es">Desarroll&eacute; un modelo de circuito equivalente (ECM) param&eacute;trico con efectos ODC, dise&ntilde;ado para integraci&oacute;n en BMS de drones y bicicletas el&eacute;ctricas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-lang="en">Results &amp; Impact</span><span data-lang="fr">R&eacute;sultats &amp; Impact</span><span data-lang="es">Resultados &amp; Impacto</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Fast-protocol ODC method improved capacity measurement by 20%. Validated across 4 NMC 18650 cell types at high discharge rates. Resulted in scientific publications and industrial patent Fr 2006555.</p>
+        <p data-lang="fr">La m&eacute;thode ODC &agrave; protocole rapide a am&eacute;lior&eacute; la mesure de capacit&eacute; de 20 %. Valid&eacute;e sur 4 types de cellules NMC 18650 &agrave; forts taux de d&eacute;charge. Abouti &agrave; des publications scientifiques et un brevet industriel Fr 2006555.</p>
+        <p data-lang="es">El m&eacute;todo ODC de protocolo r&aacute;pido mejor&oacute; la medici&oacute;n de capacidad en un 20 %. Validado en 4 tipos de celdas NMC 18650 a altas tasas de descarga. Result&oacute; en publicaciones cient&iacute;ficas y patente industrial Fr 2006555.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-lang="en">Proof</span><span data-lang="fr">Preuve</span><span data-lang="es">Prueba</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Ph.D. thesis &mdash; Universit&eacute; Grenoble Alpes: <em>&ldquo;Exploration et mod&eacute;lisation des performances des batteries Li-ion lors de d&eacute;charges utilisant la compensation de chute ohmique&rdquo;</em></p>
+        <p data-lang="fr">Th&egrave;se de doctorat &mdash; Universit&eacute; Grenoble Alpes: <em>&ldquo;Exploration et mod&eacute;lisation des performances des batteries Li-ion lors de d&eacute;charges utilisant la compensation de chute ohmique&rdquo;</em></p>
+        <p data-lang="es">Tesis doctoral &mdash; Universit&eacute; Grenoble Alpes: <em>&ldquo;Exploration et mod&eacute;lisation des performances des batteries Li-ion lors de d&eacute;charges utilisant la compensation de chute ohmique&rdquo;</em></p>
+      </div>
+    </div>
+  </div></div></div>
 </div>
 
 <div class="proj-card">
-  <div class="proj-tag">BMS</div>
-  <h3>Advanced SOH Estimation Methodology</h3>
-  <p>Implementing multiple SOH estimation methods — empirical, algorithmic, and ML-based approaches — comparing performances for GTR-EVE regulatory compliance at Renault Group.</p>
-  <div class="proj-links"><span style="font-size:.8rem;color:var(--text-light)">Python · MATLAB · AVL Concerto</span></div>
+  <div class="proj-card-header">
+    <div class="focus-card-top">
+      <div class="proj-tag" data-lang="en">BMS &amp; Systems Engineering (PFS)</div><div class="proj-tag" data-lang="fr">BMS &amp; Ing&eacute;nierie Syst&egrave;me (PFS)</div><div class="proj-tag" data-lang="es">BMS e Ingenier&iacute;a de Sistemas (PFS)</div>
+      <span class="focus-num">02</span>
+    </div>
+    <h3 data-lang="en">Battery Durability, Requirements &amp; SOH Estimation (GTR-EVE / Euro 7)</h3><h3 data-lang="fr">Durabilit&eacute; Batterie, Exigences &amp; Estimation SOH (GTR-EVE / Euro 7)</h3><h3 data-lang="es">Durabilidad de Bater&iacute;a, Requisitos y Estimaci&oacute;n SOH (GTR-EVE / Euro 7)</h3>
+    <p data-lang="en">Functional Systems Engineer (PFS) at SEGULA Technologies &mdash; Ampere (Renault Group): managing requirements and DOORS traceability for battery health (SOCE, SOH) against GTR-EVE &amp; Euro 7 durability regulations, within V-cycle / LEAP100 development and EIS-based SOH methodology.</p>
+    <p data-lang="fr">Ing&eacute;nieur Syst&egrave;mes Fonctionnels (PFS) chez SEGULA Technologies &mdash; Ampere (Renault Group) : gestion des exigences et de la tra&ccedil;abilit&eacute; DOORS pour la sant&eacute; batterie (SOCE, SOH) au regard des r&eacute;glementations de durabilit&eacute; GTR-EVE &amp; Euro 7, dans le cadre du d&eacute;veloppement V-cycle / LEAP100 et d'une m&eacute;thodologie SOH bas&eacute;e sur l'EIS.</p>
+    <p data-lang="es">Ingeniero de Sistemas Funcionales (PFS) en SEGULA Technologies &mdash; Ampere (Renault Group): gesti&oacute;n de requisitos y trazabilidad DOORS para la salud de la bater&iacute;a (SOCE, SOH) frente a las normativas de durabilidad GTR-EVE y Euro 7, dentro del desarrollo V-cycle / LEAP100 y de una metodolog&iacute;a SOH basada en EIS.</p>
+    <div class="proj-stat-strip">
+      <div class="proj-stat"><div class="proj-stat-number">23&deg;C / &minus;7&deg;C</div><div class="proj-stat-label"><span data-lang="en">WLTP tests</span><span data-lang="fr">Essais WLTP</span><span data-lang="es">Pruebas WLTP</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">&euro;500K+/yr</div><div class="proj-stat-label"><span data-lang="en">WLTP savings</span><span data-lang="fr">&Eacute;conomies WLTP</span><span data-lang="es">Ahorros WLTP</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">DOORS</div><div class="proj-stat-label"><span data-lang="en">GTR-EVE / Euro 7</span><span data-lang="fr">GTR-EVE / Euro 7</span><span data-lang="es">GTR-EVE / Euro 7</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">SOH &amp; SOCE</div><div class="proj-stat-label"><span data-lang="en">Estimators</span><span data-lang="fr">Estimateurs</span><span data-lang="es">Estimadores</span></div></div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-lang="en">Tools &amp; Technologies</span><span data-lang="fr">Outils &amp; Technologies</span><span data-lang="es">Herramientas &amp; Tecnolog&iacute;as</span></div>
+      <div class="proj-section-body">
+        <div class="proj-tech-tags"><span class="proj-tech-tag">DOORS</span><span class="proj-tech-tag">LEAP100</span><span class="proj-tech-tag">V-Cycle</span><span class="proj-tech-tag">GTR-EVE / Euro 7</span><span class="proj-tech-tag">Python</span><span class="proj-tech-tag">MATLAB</span><span class="proj-tech-tag">AVL Concerto</span><span class="proj-tech-tag">Power BI</span><span class="proj-tech-tag">EIS</span></div>
+      </div>
+    </div>
+    <div class="proj-expand-trigger">
+      <span data-lang="en">Read more</span><span data-lang="fr">En savoir plus</span><span data-lang="es">Leer m&aacute;s</span>
+      <svg class="proj-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+    </div>
+  </div>
+  <div class="proj-deep-dive"><div class="proj-deep-dive-inner"><div class="proj-deep-dive-content">
+<!-- Engineering diagram: inline SVG, theme-aware -->
+    <div class="proj-image-slot">
+      <svg viewBox="0 0 320 130" role="img" aria-labelledby="fig-pfs-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig-pfs-title">DOORS requirements flowing through V-cycle validation to SOH and SOCE estimators</title>
+        <g font-family="Inter, system-ui, sans-serif">
+          <text x="160" y="12" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">Functional Systems Engineer (PFS)</text>
+          <text x="160" y="23" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Ampere / Renault Group &mdash; durability &amp; SOH</text>
+          <rect x="4" y="32" width="88" height="68" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="48" y="52" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">DOORS</text>
+          <text x="48" y="66" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Requirements</text>
+          <text x="48" y="76" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">traceability</text>
+          <text x="48" y="91" fill="var(--accent)" font-size="7" font-weight="600" text-anchor="middle">GTR-EVE / Euro 7</text>
+          <line x1="92" y1="66" x2="110" y2="66" stroke="var(--accent)" stroke-width="1.2"/>
+          <path d="M115 66l-6-3.5v7z" fill="var(--accent)"/>
+          <rect x="116" y="32" width="88" height="68" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="160" y="52" fill="var(--text)" font-size="10" font-weight="600" text-anchor="middle">V-Cycle</text>
+          <text x="160" y="66" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Validation</text>
+          <text x="160" y="76" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">&amp; calibration</text>
+          <text x="160" y="91" fill="var(--accent)" font-size="7" font-weight="600" text-anchor="middle">LEAP100</text>
+          <line x1="204" y1="66" x2="222" y2="66" stroke="var(--accent)" stroke-width="1.2"/>
+          <path d="M227 66l-6-3.5v7z" fill="var(--accent)"/>
+          <rect x="228" y="32" width="88" height="68" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="272" y="52" fill="var(--text)" font-size="9.5" font-weight="600" text-anchor="middle">SOH / SOCE</text>
+          <text x="272" y="66" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">EIS &middot; ML</text>
+          <text x="272" y="76" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Empirical</text>
+          <text x="272" y="91" fill="var(--accent)" font-size="7" font-weight="600" text-anchor="middle">Estimators</text>
+          <text x="160" y="118" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Requirements &rarr; validation &rarr; state estimation</text>
+        </g>
+      </svg>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-lang="en">Challenge</span><span data-lang="fr">D&eacute;fi</span><span data-lang="es">Desaf&iacute;o</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">GTR-EVE and Euro 7 durability regulations require proving battery health over the full vehicle lifetime: traceable requirements, accurate SOCE/SOH estimators, and control of production-to-homologation dispersion. EV range and residual value are directly affected by aging, so estimators must stay reliable at 23&nbsp;&deg;C and &minus;7&nbsp;&deg;C.</p>
+        <p data-lang="fr">Les r&eacute;glementations de durabilit&eacute; GTR-EVE et Euro 7 exigent de d&eacute;montrer la sant&eacute; de la batterie sur toute la dur&eacute;e de vie du v&eacute;hicule : exigences tra&ccedil;ables, estimateurs SOCE/SOH pr&eacute;cis et ma&icirc;trise de la dispersion production-homologation. L'autonomie et la valeur r&eacute;siduelle des VE d&eacute;pendent directement du vieillissement : les estimateurs doivent rester fiables &agrave; 23&nbsp;&deg;C et &minus;7&nbsp;&deg;C.</p>
+        <p data-lang="es">Las normativas de durabilidad GTR-EVE y Euro 7 exigen demostrar la salud de la bater&iacute;a durante toda la vida del veh&iacute;culo: requisitos trazables, estimadores SOCE/SOH precisos y control de la dispersi&oacute;n producci&oacute;n-homologaci&oacute;n. La autonom&iacute;a y el valor residual del VE dependen directamente del envejecimiento, por lo que los estimadores deben seguir siendo fiables a 23&nbsp;&deg;C y &minus;7&nbsp;&deg;C.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-lang="en">My Role</span><span data-lang="fr">Mon R&ocirc;le</span><span data-lang="es">Mi Rol</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Functional Systems Engineer (PFS) at SEGULA Technologies &mdash; Ampere (Renault Group). Managing EV battery-health requirements and DOORS traceability for SOCE and SOH against GTR-EVE &amp; Euro 7 durability regulations, contributing to V-cycle and LEAP100 development, and aligning system requirements with BMS estimator validation.</p>
+        <p data-lang="fr">Ing&eacute;nieur Syst&egrave;mes Fonctionnels (PFS) chez SEGULA Technologies &mdash; Ampere (Renault Group). Gestion des exigences de sant&eacute; batterie VE et de la tra&ccedil;abilit&eacute; DOORS pour SOCE et SOH au regard des r&eacute;glementations de durabilit&eacute; GTR-EVE &amp; Euro 7, contribution au d&eacute;veloppement V-cycle et LEAP100, et alignement des exigences syst&egrave;me avec la validation des estimateurs BMS.</p>
+        <p data-lang="es">Ingeniero de Sistemas Funcionales (PFS) en SEGULA Technologies &mdash; Ampere (Renault Group). Gesti&oacute;n de requisitos de salud de bater&iacute;a EV y trazabilidad DOORS para SOCE y SOH frente a las normativas de durabilidad GTR-EVE y Euro 7, contribuci&oacute;n al desarrollo V-cycle y LEAP100, y alineaci&oacute;n de los requisitos de sistema con la validaci&oacute;n de estimadores BMS.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-lang="en">Approach</span><span data-lang="fr">Approche</span><span data-lang="es">Enfoque</span></div>
+      <div class="proj-section-body">
+        <ul class="proj-task-list">
+          <li data-lang="en">Managed requirements and traceability in DOORS for EV battery health (SOCE, SOH) against GTR-EVE and Euro 7 durability regulations</li>
+          <li data-lang="fr">Gestion des exigences et de la tra&ccedil;abilit&eacute; dans DOORS pour la sant&eacute; batterie VE (SOCE, SOH) au regard des r&eacute;glementations de durabilit&eacute; GTR-EVE et Euro 7</li>
+          <li data-lang="es">Gesti&oacute;n de requisitos y trazabilidad en DOORS para la salud de la bater&iacute;a EV (SOCE, SOH) frente a las normativas de durabilidad GTR-EVE y Euro 7</li>
+          <li data-lang="en">Structured development and validation through V-cycle and LEAP100 milestones</li>
+          <li data-lang="fr">Structuration du d&eacute;veloppement et de la validation via les jalons V-cycle et LEAP100</li>
+          <li data-lang="es">Estructuraci&oacute;n del desarrollo y la validaci&oacute;n mediante hitos V-cycle y LEAP100</li>
+          <li data-lang="en">Built and compared SOH estimators: empirical, algorithmic, machine-learning, and EIS-based SOH with frequency optimization</li>
+          <li data-lang="fr">D&eacute;veloppement et comparaison d'estimateurs SOH : empiriques, algorithmiques, machine learning et SOH bas&eacute;s sur l'EIS avec optimisation des fr&eacute;quences</li>
+          <li data-lang="es">Desarrollo y comparaci&oacute;n de estimadores SOH: emp&iacute;ricos, algor&iacute;tmicos, machine learning y SOH basados en EIS con optimizaci&oacute;n de frecuencias</li>
+          <li data-lang="en">Benchmarked LFP competitors (SOC recalage, thermal strategies) to position the battery durability target</li>
+          <li data-lang="fr">Benchmark de concurrents LFP (recalage SOC, strat&eacute;gies thermiques) pour positionner l'objectif de durabilit&eacute; batterie</li>
+          <li data-lang="es">Benchmarking de competidores LFP (recalaje de SOC, estrategias t&eacute;rmicas) para posicionar el objetivo de durabilidad de la bater&iacute;a</li>
+          <li data-lang="en">Quantified production-to-homologation dispersion and its impact on WLTP break-off criteria</li>
+          <li data-lang="fr">Quantification de la dispersion production-homologation et de son impact sur les crit&egrave;res de break-off WLTP</li>
+          <li data-lang="es">Cuantificaci&oacute;n de la dispersi&oacute;n producci&oacute;n-homologaci&oacute;n y su impacto en los criterios de break-off WLTP</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-lang="en">Results &amp; Impact</span><span data-lang="fr">R&eacute;sultats &amp; Impact</span><span data-lang="es">Resultados &amp; Impacto</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Delivered measurable regulatory and cost impact: &euro;500K+ per year saved by optimizing WLTP break-off, &euro;200K in validation-cost optimization, and 2 test programmes secured (~&euro;200K). The SOH/SOCE methodology now supports GTR-EVE and Euro 7 compliance decisions.</p>
+        <p data-lang="fr">Impact r&eacute;glementaire et financier mesurable : plus de 500 K&euro; par an &eacute;conomis&eacute;s gr&acirc;ce &agrave; l'optimisation du break-off WLTP, 200 K&euro; d'optimisation des co&ucirc;ts de validation et 2 programmes d'essai s&eacute;curis&eacute;s (~200 K&euro;). La m&eacute;thodologie SOH/SOCE &eacute;claire d&eacute;sormais les d&eacute;cisions de conformit&eacute; GTR-EVE et Euro 7.</p>
+        <p data-lang="es">Impacto regulatorio y de costes medible: m&aacute;s de 500 K&euro;/a&ntilde;o ahorrados optimizando el break-off WLTP, 200 K&euro; en optimizaci&oacute;n de costes de validaci&oacute;n y 2 programas de ensayo asegurados (~200 K&euro;). La metodolog&iacute;a SOH/SOCE respalda ahora las decisiones de cumplimiento GTR-EVE y Euro 7.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-lang="en">Proof</span><span data-lang="fr">Preuve</span><span data-lang="es">Prueba</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Functional Systems Engineer (PFS) engagement &mdash; SEGULA Technologies for Ampere (Renault Group), GTR-EVE / Euro 7 durability programme</p>
+        <p data-lang="fr">Mission Ing&eacute;nieur Syst&egrave;mes Fonctionnels (PFS) &mdash; SEGULA Technologies pour Ampere (Renault Group), programme de durabilit&eacute; GTR-EVE / Euro 7</p>
+        <p data-lang="es">Misi&oacute;n de Ingeniero de Sistemas Funcionales (PFS) &mdash; SEGULA Technologies para Ampere (Renault Group), programa de durabilidad GTR-EVE / Euro 7</p>
+      </div>
+    </div>
+  </div></div></div>
 </div>
 
 <div class="proj-card">
-  <div class="proj-tag">Smart Transportation</div>
-  <h3>Bus Monitoring System — Mi Bus UIO</h3>
-  <p>Led hardware development for a real-time people-counting and GPS tracking system for 120 public buses in Quito, Ecuador. Reduced operational costs by $50K/year per operator.</p>
-  <div class="proj-links"><span style="font-size:.8rem;color:var(--text-light)">C · MQTT · CAN · GPS</span></div>
+  <div class="proj-card-header">
+    <div class="focus-card-top">
+      <div class="proj-tag" data-lang="en">BMS Architecture &middot; MBSE</div><div class="proj-tag" data-lang="fr">Architecture BMS &middot; MBSE</div><div class="proj-tag" data-lang="es">Arquitectura BMS &middot; MBSE</div>
+      <span class="focus-num">03</span>
+    </div>
+    <h3 data-lang="en">Modular BMS Architecture &amp; State Estimators (Stationary Storage)</h3><h3 data-lang="fr">Architecture BMS Modulaire &amp; Estimateurs d'&Eacute;tat (Stockage Stationnaire)</h3><h3 data-lang="es">Arquitectura BMS Modular y Estimadores de Estado (Almacenamiento Estacionario)</h3>
+    <p data-lang="en">Designed scalable, modular BMS software/hardware architecture using MBSE for a Swiss stationary energy storage company; integrated SoC, SoH, and SoS estimation algorithms into production-ready BMS firmware.</p>
+    <p data-lang="fr">Conception d'une architecture logicielle/mat&eacute;rielle BMS modulaire et &eacute;volutive via MBSE pour une entreprise suisse de stockage d'&eacute;nergie stationnaire ; int&eacute;gration d'algorithmes d'estimation SoC, SoH et SoS dans un firmware BMS pr&ecirc;t pour la production.</p>
+    <p data-lang="es">Dise&ntilde;o de una arquitectura de software/hardware BMS modular y escalable mediante MBSE para una empresa suiza de almacenamiento de energ&iacute;a estacionario; integraci&oacute;n de algoritmos de estimaci&oacute;n SoC, SoH y SoS en firmware BMS listo para producci&oacute;n.</p>
+    <div class="proj-stat-strip">
+      <div class="proj-stat"><div class="proj-stat-number">2023</div><div class="proj-stat-label"><span data-lang="en">Geneva</span><span data-lang="fr">Gen&egrave;ve</span><span data-lang="es">Ginebra</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">3</div><div class="proj-stat-label"><span data-lang="en">SoC / SoH / SoS</span><span data-lang="fr">SoC / SoH / SoS</span><span data-lang="es">SoC / SoH / SoS</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">2</div><div class="proj-stat-label"><span data-lang="en">Architecture reports</span><span data-lang="fr">Rapports d'architecture</span><span data-lang="es">Informes de arquitectura</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">MBSE</div><div class="proj-stat-label"><span data-lang="en">Architecture</span><span data-lang="fr">Architecture</span><span data-lang="es">Arquitectura</span></div></div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-lang="en">Tools &amp; Technologies</span><span data-lang="fr">Outils &amp; Technologies</span><span data-lang="es">Herramientas &amp; Tecnolog&iacute;as</span></div>
+      <div class="proj-section-body">
+        <div class="proj-tech-tags"><span class="proj-tech-tag">MBSE</span><span class="proj-tech-tag">Python</span><span class="proj-tech-tag">C/C++</span><span class="proj-tech-tag">BMS Firmware</span><span class="proj-tech-tag">SoC/SoH/SoS</span></div>
+      </div>
+    </div>
+    <div class="proj-expand-trigger">
+      <span data-lang="en">Read more</span><span data-lang="fr">En savoir plus</span><span data-lang="es">Leer m&aacute;s</span>
+      <svg class="proj-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+    </div>
+  </div>
+  <div class="proj-deep-dive"><div class="proj-deep-dive-inner"><div class="proj-deep-dive-content">
+    <div class="proj-image-slot">
+      <svg viewBox="0 0 320 125" role="img" aria-labelledby="fig-bms-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig-bms-title">Modular BMS architecture from sensor layer to stationary battery storage</title>
+        <g font-family="Inter, system-ui, sans-serif">
+          <text x="160" y="12" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">Modular BMS architecture</text>
+          <rect x="4" y="26" width="72" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="40" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">Sensors</text>
+          <text x="40" y="62" fill="var(--text-muted)" font-size="7" text-anchor="middle">V &middot; T &middot; I</text>
+          <text x="40" y="74" fill="var(--text-muted)" font-size="7" text-anchor="middle">CAN</text>
+          <line x1="76" y1="58" x2="84" y2="58" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M88 58l-5-3v6z" fill="var(--accent)"/>
+          <rect x="88" y="26" width="72" height="64" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="124" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">MBSE core</text>
+          <text x="124" y="62" fill="var(--accent)" font-size="7" font-weight="600" text-anchor="middle">SoC &middot; SoH</text>
+          <text x="124" y="74" fill="var(--accent)" font-size="7" font-weight="600" text-anchor="middle">SoS</text>
+          <line x1="160" y1="58" x2="168" y2="58" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M172 58l-5-3v6z" fill="var(--accent)"/>
+          <rect x="172" y="26" width="72" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="208" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">Protection</text>
+          <text x="208" y="62" fill="var(--text-muted)" font-size="7" text-anchor="middle">&amp; balancing</text>
+          <text x="208" y="74" fill="var(--text-muted)" font-size="7" text-anchor="middle">Safety limits</text>
+          <line x1="244" y1="58" x2="252" y2="58" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M256 58l-5-3v6z" fill="var(--accent)"/>
+          <rect x="256" y="26" width="60" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="286" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">BESS</text>
+          <text x="286" y="62" fill="var(--text-muted)" font-size="7" text-anchor="middle">Stationary</text>
+          <text x="286" y="74" fill="var(--text-muted)" font-size="7" text-anchor="middle">Rack level</text>
+          <text x="160" y="110" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Sensors &rarr; estimation &rarr; protection &rarr; BESS</text>
+        </g>
+      </svg>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-lang="en">Challenge</span><span data-lang="fr">D&eacute;fi</span><span data-lang="es">Desaf&iacute;o</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">A Swiss stationary energy storage company needed a BMS that could scale from a single rack to multi-rack BESS installations without redesigning firmware for every product. State estimation (SoC, SoH, SoS) had to stay accurate across chemistries, temperatures, and duty cycles.</p>
+        <p data-lang="fr">Une entreprise suisse de stockage d'&eacute;nergie stationnaire avait besoin d'un BMS capable de passer d'une baie unique &agrave; des installations BESS multi-baies sans reconcevoir le firmware &agrave; chaque produit. L'estimation d'&eacute;tat (SoC, SoH, SoS) devait rester pr&eacute;cise selon les chimies, temp&eacute;ratures et profils d'usage.</p>
+        <p data-lang="es">Una empresa suiza de almacenamiento estacionario de energ&iacute;a necesitaba un BMS que escalara desde un solo rack hasta instalaciones BESS multi-rack sin redise&ntilde;ar el firmware para cada producto. La estimaci&oacute;n de estado (SoC, SoH, SoS) deb&iacute;a mantenerse precisa entre qu&iacute;micas, temperaturas y ciclos de servicio.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-lang="en">My Role</span><span data-lang="fr">Mon R&ocirc;le</span><span data-lang="es">Mi Rol</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Freelance BMS Algorithm &amp; Architecture Engineer, Geneva (2023). Owned the modular architecture definition and the algorithm-selection study, from requirements through firmware integration.</p>
+        <p data-lang="fr">Ing&eacute;nieur freelance en algorithmes et architecture BMS, Gen&egrave;ve (2023). Responsable de la d&eacute;finition de l'architecture modulaire et de l'&eacute;tude de s&eacute;lection d'algorithmes, des exigences &agrave; l'int&eacute;gration firmware.</p>
+        <p data-lang="es">Ingeniero freelance de algoritmos y arquitectura BMS, Ginebra (2023). Responsable de la definici&oacute;n de la arquitectura modular y del estudio de selecci&oacute;n de algoritmos, desde los requisitos hasta la integraci&oacute;n en firmware.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-lang="en">Approach</span><span data-lang="fr">Approche</span><span data-lang="es">Enfoque</span></div>
+      <div class="proj-section-body">
+        <ul class="proj-task-list">
+          <li data-lang="en">Defined a modular MBSE architecture separating sensing, estimation, protection, and balancing blocks</li>
+          <li data-lang="fr">D&eacute;finition d'une architecture MBSE modulaire s&eacute;parant les blocs de mesure, d'estimation, de protection et d'&eacute;quilibrage</li>
+          <li data-lang="es">Definici&oacute;n de una arquitectura MBSE modular que separa los bloques de sensado, estimaci&oacute;n, protecci&oacute;n y balanceo</li>
+          <li data-lang="en">Integrated the sensor-to-estimator chain for SoC, SoH, and SoS into production-ready BMS firmware</li>
+          <li data-lang="fr">Int&eacute;gration de la cha&icirc;ne capteur-estimateur pour SoC, SoH et SoS dans un firmware BMS pr&ecirc;t pour la production</li>
+          <li data-lang="es">Integraci&oacute;n de la cadena sensor-estimador para SoC, SoH y SoS en firmware BMS listo para producci&oacute;n</li>
+          <li data-lang="en">Delivered 2 architecture and algorithm-selection reports guiding the platform roadmap</li>
+          <li data-lang="fr">Livraison de 2 rapports d'architecture et de s&eacute;lection d'algorithmes orientant la feuille de route plateforme</li>
+          <li data-lang="es">Entrega de 2 informes de arquitectura y selecci&oacute;n de algoritmos que orientaron la hoja de ruta de la plataforma</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-lang="en">Results &amp; Impact</span><span data-lang="fr">R&eacute;sultats &amp; Impact</span><span data-lang="es">Resultados &amp; Impacto</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Delivered a scalable BMS architecture and production-ready estimator integration, with two decision reports that de-risked the platform roadmap. The modular split lets the company reuse the same core across stationary BESS products.</p>
+        <p data-lang="fr">Livraison d'une architecture BMS &eacute;volutive et d'une int&eacute;gration d'estimateurs pr&ecirc;te pour la production, avec deux rapports d&eacute;cisionnels s&eacute;curisant la feuille de route plateforme. Le d&eacute;coupage modulaire permet de r&eacute;utiliser le m&ecirc;me c&oelig;ur sur plusieurs produits BESS stationnaires.</p>
+        <p data-lang="es">Entrega de una arquitectura BMS escalable y una integraci&oacute;n de estimadores lista para producci&oacute;n, con dos informes de decisi&oacute;n que redujeron el riesgo de la hoja de ruta. La separaci&oacute;n modular permite reutilizar el mismo n&uacute;cleo en distintos productos BESS estacionarios.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-lang="en">Proof</span><span data-lang="fr">Preuve</span><span data-lang="es">Prueba</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Freelance BMS algorithm &amp; architecture engagement &mdash; Geneva, Switzerland (2023)</p>
+        <p data-lang="fr">Mission freelance en algorithmes et architecture BMS &mdash; Gen&egrave;ve, Suisse (2023)</p>
+        <p data-lang="es">Misi&oacute;n freelance de algoritmos y arquitectura BMS &mdash; Ginebra, Suiza (2023)</p>
+      </div>
+    </div>
+  </div></div></div>
 </div>
 
 <div class="proj-card">
-  <div class="proj-tag">UAV Energy</div>
-  <h3>Hylectric UAV Energy Simulation</h3>
-  <p>Energy consumption modeling for hybrid fixed-wing UAV with electric + gasoline turbine propulsion. Storage system sizing and performance simulation using MBSE methodology.</p>
-  <div class="proj-links"><span style="font-size:.8rem;color:var(--text-light)">Simulink · MATLAB · Python · MBSE</span></div>
+  <div class="proj-card-header">
+    <div class="focus-card-top">
+      <div class="proj-tag" data-lang="en">Second-Life &middot; Battery Aging</div><div class="proj-tag" data-lang="fr">Seconde Vie &middot; Vieillissement Batterie</div><div class="proj-tag" data-lang="es">Segunda Vida &middot; Envejecimiento de Bater&iacute;a</div>
+      <span class="focus-num">04</span>
+    </div>
+    <h3 data-lang="en">Second-Life EV Battery Qualification &amp; Aging Model</h3><h3 data-lang="fr">Qualification de Batteries VE de Seconde Vie &amp; Mod&egrave;le de Vieillissement</h3><h3 data-lang="es">Calificaci&oacute;n de Bater&iacute;as EV de Segunda Vida y Modelo de Envejecimiento</h3>
+    <p data-lang="en">Developed characterization protocols (OCV, CC-CV, EIS, dV/dQ) and ECM-based degradation models across 500+ experimental conditions to qualify retired EV batteries for stationary second-life applications at LEPMI.</p>
+    <p data-lang="fr">D&eacute;veloppement de protocoles de caract&eacute;risation (OCV, CC-CV, EIS, dV/dQ) et de mod&egrave;les de d&eacute;gradation ECM sur plus de 500 conditions exp&eacute;rimentales pour qualifier des batteries VE retir&eacute;es en seconde vie stationnaire au LEPMI.</p>
+    <p data-lang="es">Desarrollo de protocolos de caracterizaci&oacute;n (OCV, CC-CV, EIS, dV/dQ) y modelos de degradaci&oacute;n ECM en m&aacute;s de 500 condiciones experimentales para calificar bater&iacute;as EV retiradas en aplicaciones estacionarias de segunda vida en LEPMI.</p>
+    <div class="proj-stat-strip">
+      <div class="proj-stat"><div class="proj-stat-number">500+</div><div class="proj-stat-label"><span data-lang="en">Test conditions</span><span data-lang="fr">Conditions d'essai</span><span data-lang="es">Condiciones de ensayo</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">2019</div><div class="proj-stat-label"><span data-lang="en">LEPMI &mdash; Grenoble INP</span><span data-lang="fr">LEPMI &mdash; Grenoble INP</span><span data-lang="es">LEPMI &mdash; Grenoble INP</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">4</div><div class="proj-stat-label"><span data-lang="en">Characterization methods</span><span data-lang="fr">M&eacute;thodes de caract&eacute;risation</span><span data-lang="es">M&eacute;todos de caracterizaci&oacute;n</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">ECM</div><div class="proj-stat-label"><span data-lang="en">Aging model</span><span data-lang="fr">Mod&egrave;le de vieillissement</span><span data-lang="es">Modelo de envejecimiento</span></div></div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-lang="en">Tools &amp; Technologies</span><span data-lang="fr">Outils &amp; Technologies</span><span data-lang="es">Herramientas &amp; Tecnolog&iacute;as</span></div>
+      <div class="proj-section-body">
+        <div class="proj-tech-tags"><span class="proj-tech-tag">Python</span><span class="proj-tech-tag">MATLAB</span><span class="proj-tech-tag">EC-Lab</span><span class="proj-tech-tag">Biologic</span><span class="proj-tech-tag">EIS</span><span class="proj-tech-tag">ECM</span></div>
+      </div>
+    </div>
+    <div class="proj-expand-trigger">
+      <span data-lang="en">Read more</span><span data-lang="fr">En savoir plus</span><span data-lang="es">Leer m&aacute;s</span>
+      <svg class="proj-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+    </div>
+  </div>
+  <div class="proj-deep-dive"><div class="proj-deep-dive-inner"><div class="proj-deep-dive-content">
+    <div class="proj-image-slot">
+      <svg viewBox="0 0 320 125" role="img" aria-labelledby="fig-2life-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig-2life-title">Second-life qualification pipeline from retired EV pack to repurposing</title>
+        <g font-family="Inter, system-ui, sans-serif">
+          <text x="160" y="12" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">Second-life qualification pipeline</text>
+          <rect x="4" y="26" width="72" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="40" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">EV pack</text>
+          <text x="40" y="62" fill="var(--text-muted)" font-size="7" text-anchor="middle">Retired</text>
+          <text x="40" y="74" fill="var(--text-muted)" font-size="7" text-anchor="middle">Automotive</text>
+          <line x1="76" y1="58" x2="84" y2="58" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M88 58l-5-3v6z" fill="var(--accent)"/>
+          <rect x="88" y="26" width="72" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="124" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">Screening</text>
+          <text x="124" y="62" fill="var(--accent)" font-size="7" font-weight="600" text-anchor="middle">EIS &middot; dV/dQ</text>
+          <text x="124" y="74" fill="var(--text-muted)" font-size="7" text-anchor="middle">OCV &middot; CC-CV</text>
+          <line x1="160" y1="58" x2="168" y2="58" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M172 58l-5-3v6z" fill="var(--accent)"/>
+          <rect x="172" y="26" width="72" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="208" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">ECM aging</text>
+          <text x="208" y="62" fill="var(--accent)" font-size="7" font-weight="600" text-anchor="middle">500+ tests</text>
+          <text x="208" y="74" fill="var(--text-muted)" font-size="7" text-anchor="middle">Degradation</text>
+          <line x1="244" y1="58" x2="252" y2="58" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M256 58l-5-3v6z" fill="var(--accent)"/>
+          <rect x="256" y="26" width="60" height="64" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="286" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">2nd life</text>
+          <text x="286" y="62" fill="var(--text-muted)" font-size="7" text-anchor="middle">Repurposing</text>
+          <text x="286" y="74" fill="var(--text-muted)" font-size="7" text-anchor="middle">Stationary</text>
+          <text x="160" y="110" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Retired EV packs &rarr; qualified second-life assets</text>
+        </g>
+      </svg>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-lang="en">Challenge</span><span data-lang="fr">D&eacute;fi</span><span data-lang="es">Desaf&iacute;o</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Retired EV batteries retain significant capacity, but qualifying them for stationary second life requires knowing their real aging state. The lab needed characterization protocols and degradation models able to cover hundreds of experimental conditions reproducibly.</p>
+        <p data-lang="fr">Les batteries VE retir&eacute;es conservent une capacit&eacute; significative, mais leur qualification en seconde vie stationnaire exige de conna&icirc;tre leur &eacute;tat de vieillissement r&eacute;el. Le laboratoire avait besoin de protocoles de caract&eacute;risation et de mod&egrave;les de d&eacute;gradation reproductibles sur des centaines de conditions exp&eacute;rimentales.</p>
+        <p data-lang="es">Las bater&iacute;as EV retiradas conservan una capacidad significativa, pero calificarlas para una segunda vida estacionaria exige conocer su estado real de envejecimiento. El laboratorio necesitaba protocolos de caracterizaci&oacute;n y modelos de degradaci&oacute;n reproducibles en cientos de condiciones experimentales.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-lang="en">My Role</span><span data-lang="fr">Mon R&ocirc;le</span><span data-lang="es">Mi Rol</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Development Engineer at LEPMI &mdash; Grenoble INP (2019). Responsible for the characterization protocols, aging campaigns, and ECM degradation modeling used to qualify retired EV batteries.</p>
+        <p data-lang="fr">Ing&eacute;nieur D&eacute;veloppement au LEPMI &mdash; Grenoble INP (2019). Responsable des protocoles de caract&eacute;risation, des campagnes de vieillissement et de la mod&eacute;lisation de la d&eacute;gradation ECM pour qualifier les batteries VE retir&eacute;es.</p>
+        <p data-lang="es">Ingeniero de Desarrollo en LEPMI &mdash; Grenoble INP (2019). Responsable de los protocolos de caracterizaci&oacute;n, las campa&ntilde;as de envejecimiento y el modelado de degradaci&oacute;n ECM para calificar bater&iacute;as EV retiradas.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-lang="en">Approach</span><span data-lang="fr">Approche</span><span data-lang="es">Enfoque</span></div>
+      <div class="proj-section-body">
+        <ul class="proj-task-list">
+          <li data-lang="en">Developed OCV, CC-CV, EIS, and dV/dQ characterization protocols for retired EV cells and modules</li>
+          <li data-lang="fr">D&eacute;veloppement de protocoles de caract&eacute;risation OCV, CC-CV, EIS et dV/dQ pour cellules et modules VE retir&eacute;s</li>
+          <li data-lang="es">Desarrollo de protocolos de caracterizaci&oacute;n OCV, CC-CV, EIS y dV/dQ para celdas y m&oacute;dulos EV retirados</li>
+          <li data-lang="en">Built ECM-based degradation models in Python and MATLAB across 500+ experimental conditions</li>
+          <li data-lang="fr">Construction de mod&egrave;les de d&eacute;gradation ECM en Python et MATLAB sur plus de 500 conditions exp&eacute;rimentales</li>
+          <li data-lang="es">Construcci&oacute;n de modelos de degradaci&oacute;n ECM en Python y MATLAB en m&aacute;s de 500 condiciones experimentales</li>
+          <li data-lang="en">Ran laboratory aging campaigns to capture capacity fade and impedance rise</li>
+          <li data-lang="fr">Conduite de campagnes de vieillissement en laboratoire pour capturer la perte de capacit&eacute; et la hausse d'imp&eacute;dance</li>
+          <li data-lang="es">Ejecuci&oacute;n de campa&ntilde;as de envejecimiento en laboratorio para capturar la p&eacute;rdida de capacidad y el aumento de impedancia</li>
+          <li data-lang="en">Adapted BMS logic and screening criteria for second-life repurposing decisions</li>
+          <li data-lang="fr">Adaptation de la logique BMS et des crit&egrave;res de tri pour les d&eacute;cisions de r&eacute;affectation en seconde vie</li>
+          <li data-lang="es">Adaptaci&oacute;n de la l&oacute;gica BMS y los criterios de selecci&oacute;n para decisiones de reutilizaci&oacute;n en segunda vida</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-lang="en">Results &amp; Impact</span><span data-lang="fr">R&eacute;sultats &amp; Impact</span><span data-lang="es">Resultados &amp; Impacto</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Produced a repeatable qualification framework and an ECM aging model covering 500+ conditions, giving the lab and its partners a defensible basis to repurpose retired EV batteries into stationary storage.</p>
+        <p data-lang="fr">Production d'un cadre de qualification reproductible et d'un mod&egrave;le de vieillissement ECM couvrant plus de 500 conditions, donnant au laboratoire et &agrave; ses partenaires une base solide pour r&eacute;affecter les batteries VE retir&eacute;es au stockage stationnaire.</p>
+        <p data-lang="es">Producci&oacute;n de un marco de calificaci&oacute;n repetible y un modelo de envejecimiento ECM que cubre m&aacute;s de 500 condiciones, dando al laboratorio y sus socios una base s&oacute;lida para reutilizar bater&iacute;as EV retiradas en almacenamiento estacionario.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-lang="en">Proof</span><span data-lang="fr">Preuve</span><span data-lang="es">Prueba</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Second-life battery qualification &mdash; LEPMI, Grenoble INP (2019)</p>
+        <p data-lang="fr">Qualification de batteries de seconde vie &mdash; LEPMI, Grenoble INP (2019)</p>
+        <p data-lang="es">Calificaci&oacute;n de bater&iacute;as de segunda vida &mdash; LEPMI, Grenoble INP (2019)</p>
+      </div>
+    </div>
+  </div></div></div>
 </div>
 
 <div class="proj-card">
-  <div class="proj-tag">Renewable Energy</div>
-  <h3>Collective PV Production Study</h3>
-  <p>Technical-economic feasibility study for community photovoltaic energy production in Vercors, France. PV production estimation, energy consumption analysis, and financial viability assessment (€175K project).</p>
-  <div class="proj-links"><span style="font-size:.8rem;color:var(--text-light)">Python · MATLAB · PV Analysis</span></div>
+  <div class="proj-card-header">
+    <div class="focus-card-top">
+      <div class="proj-tag" data-lang="en">Smart Transportation</div><div class="proj-tag" data-lang="fr">Transport Intelligent</div><div class="proj-tag" data-lang="es">Transporte Inteligente</div>
+      <span class="focus-num">05</span>
+    </div>
+    <h3 data-lang="en">Bus Monitoring System &mdash; Mi Bus UIO</h3><h3 data-lang="fr">Syst&egrave;me de Monitoring Bus &mdash; Mi Bus UIO</h3><h3 data-lang="es">Sistema de Monitoreo de Buses &mdash; Mi Bus UIO</h3>
+    <p data-lang="en">Led hardware development for a real-time people-counting and GPS tracking system for 120 public buses in Quito, Ecuador. Reduced operational costs by $50K/year per operator.</p>
+    <p data-lang="fr">Direction du d&eacute;veloppement mat&eacute;riel d'un syst&egrave;me de comptage de passagers et de suivi GPS en temps r&eacute;el pour 120 bus publics &agrave; Quito, &Eacute;quateur. R&eacute;duction des co&ucirc;ts op&eacute;rationnels de 50 000 $/an par op&eacute;rateur.</p>
+    <p data-lang="es">Lider&eacute; el desarrollo de hardware de un sistema de conteo de pasajeros y seguimiento GPS en tiempo real para 120 buses p&uacute;blicos en Quito, Ecuador. Reducci&oacute;n de costos operativos de 50 000 $/a&ntilde;o por operador.</p>
+    <div class="proj-stat-strip">
+      <div class="proj-stat"><div class="proj-stat-number">120</div><div class="proj-stat-label"><span data-lang="en">Buses deployed</span><span data-lang="fr">Bus d&eacute;ploy&eacute;s</span><span data-lang="es">Buses desplegados</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">$50K</div><div class="proj-stat-label"><span data-lang="en">Savings / year</span><span data-lang="fr">&Eacute;conomies / an</span><span data-lang="es">Ahorros / a&ntilde;o</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">25</div><div class="proj-stat-label"><span data-lang="en">Bus prototype</span><span data-lang="fr">Bus prototype</span><span data-lang="es">Buses prototipo</span></div></div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-lang="en">Tools &amp; Technologies</span><span data-lang="fr">Outils &amp; Technologies</span><span data-lang="es">Herramientas &amp; Tecnolog&iacute;as</span></div>
+      <div class="proj-section-body">
+        <div class="proj-tech-tags"><span class="proj-tech-tag">C</span><span class="proj-tech-tag">MQTT</span><span class="proj-tech-tag">CAN</span><span class="proj-tech-tag">GPS</span></div>
+      </div>
+    </div>
+    <div class="proj-expand-trigger">
+      <span data-lang="en">Read more</span><span data-lang="fr">En savoir plus</span><span data-lang="es">Leer m&aacute;s</span>
+      <svg class="proj-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+    </div>
+  </div>
+  <div class="proj-deep-dive"><div class="proj-deep-dive-inner"><div class="proj-deep-dive-content">
+<!-- Engineering diagram: inline SVG, theme-aware -->
+    <div class="proj-image-slot">
+      <svg viewBox="0 0 320 125" role="img" aria-labelledby="fig-bus-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig-bus-title">Mi Bus UIO fleet telemetry pipeline from 120 buses to route optimization</title>
+        <g font-family="Inter, system-ui, sans-serif">
+          <text x="160" y="12" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">Mi Bus UIO &mdash; fleet telemetry</text>
+          <rect x="4" y="26" width="96" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="52" y="46" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">120 buses</text>
+          <text x="52" y="62" fill="var(--accent)" font-size="7" font-weight="600" text-anchor="middle">CAN &middot; GPS &middot; IR</text>
+          <text x="52" y="74" fill="var(--text-muted)" font-size="7" text-anchor="middle">On-board units</text>
+          <line x1="100" y1="58" x2="108" y2="58" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M112 58l-5-3v6z" fill="var(--accent)"/>
+          <rect x="112" y="26" width="96" height="64" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="160" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">MQTT broker</text>
+          <text x="160" y="62" fill="var(--text-muted)" font-size="7" text-anchor="middle">Real-time telemetry</text>
+          <text x="160" y="74" fill="var(--text-muted)" font-size="7" text-anchor="middle">Per-bus database</text>
+          <line x1="208" y1="58" x2="216" y2="58" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M220 58l-5-3v6z" fill="var(--accent)"/>
+          <rect x="220" y="26" width="96" height="64" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="268" y="46" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">Route optimization</text>
+          <text x="268" y="63" fill="var(--accent)" font-size="9" font-weight="700" text-anchor="middle">$50K / yr</text>
+          <text x="268" y="75" fill="var(--text-muted)" font-size="7" text-anchor="middle">Per operator</text>
+          <text x="160" y="110" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Quito, Ecuador &middot; 2015&ndash;2017</text>
+        </g>
+      </svg>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-lang="en">Challenge</span><span data-lang="fr">D&eacute;fi</span><span data-lang="es">Desaf&iacute;o</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">A mobility startup in Quito, Ecuador needed real-time monitoring for the capital's public buses to optimize routes and reduce operational costs. No existing system provided comprehensive tracking and passenger counting.</p>
+        <p data-lang="fr">Une startup de mobilit&eacute; &agrave; Quito, &Eacute;quateur, n&eacute;cessitait un syst&egrave;me de surveillance en temps r&eacute;el pour les bus publics de la capitale afin d'optimiser les itin&eacute;raires et r&eacute;duire les co&ucirc;ts op&eacute;rationnels. Aucun syst&egrave;me existant ne fournissait un suivi et un comptage passagers complets.</p>
+        <p data-lang="es">Una startup de movilidad en Quito, Ecuador necesitaba un sistema de monitoreo en tiempo real para los buses p&uacute;blicos de la capital para optimizar rutas y reducir costos operativos. Ning&uacute;n sistema existente proporcionaba seguimiento integral y conteo de pasajeros.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-lang="en">My Role</span><span data-lang="fr">Mon R&ocirc;le</span><span data-lang="es">Mi Rol</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Electronics Engineer and Hardware Lead. Led the development of the complete monitoring system &mdash; from hardware design and microcontroller programming to CAN bus integration and MQTT communication architecture.</p>
+        <p data-lang="fr">Ing&eacute;nieur &Eacute;lectronicien et Chef de Projet Mat&eacute;riel. Dirig&eacute; le d&eacute;veloppement du syst&egrave;me de surveillance complet &mdash; de la conception du mat&eacute;riel et programmation des microcontr&ocirc;leurs &agrave; l'int&eacute;gration bus CAN et l'architecture de communication MQTT.</p>
+        <p data-lang="es">Ingeniero Electr&oacute;nico y L&iacute;der de Hardware. Lider&eacute; el desarrollo del sistema de monitoreo completo &mdash; desde el dise&ntilde;o de hardware y programaci&oacute;n de microcontroladores hasta la integraci&oacute;n del bus CAN y la arquitectura de comunicaci&oacute;n MQTT.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-lang="en">Approach</span><span data-lang="fr">Approche</span><span data-lang="es">Enfoque</span></div>
+      <div class="proj-section-body">
+        <ul class="proj-task-list">
+          <li data-lang="en">Analyzed bus electrical system and CAN communication to collect speed and sensor data</li>
+          <li data-lang="fr">Analyse du syst&egrave;me &eacute;lectrique des bus et de la communication CAN pour collecter les donn&eacute;es de vitesse et capteurs</li>
+          <li data-lang="es">An&aacute;lisis del sistema el&eacute;ctrico de los buses y la comunicaci&oacute;n CAN para recopilar datos de velocidad y sensores</li>
+          <li data-lang="en">Integrated GPS tracking and passenger counting into a per-bus database</li>
+          <li data-lang="fr">Int&eacute;gration du suivi GPS et du comptage passagers dans une base de donn&eacute;es par bus</li>
+          <li data-lang="es">Integraci&oacute;n de seguimiento GPS y conteo de pasajeros en una base de datos por bus</li>
+          <li data-lang="en">Applied model-based engineering with FMEA on each module, from communication to cloud</li>
+          <li data-lang="fr">Approche d'ing&eacute;nerie mod&eacute;lis&eacute;e avec FMEA sur chaque module, de la communication au cloud</li>
+          <li data-lang="es">Enfoque de ingenier&iacute;a basada en modelos con FMEA en cada m&oacute;dulo, de la comunicaci&oacute;n a la nube</li>
+          <li data-lang="en">Built and tested a prototype on 25 buses before full deployment to 120</li>
+          <li data-lang="fr">Prototype construit et test&eacute; sur 25 bus avant d&eacute;ploiement complet sur 120</li>
+          <li data-lang="es">Prototipo construido y probado en 25 buses antes del despliegue completo en 120</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-lang="en">Results &amp; Impact</span><span data-lang="fr">R&eacute;sultats &amp; Impact</span><span data-lang="es">Resultados &amp; Impacto</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Deployed a monitoring system for 120 public buses in Quito. Achieved up to $50,000 savings per year per operator through route optimization and schedule improvement.</p>
+        <p data-lang="fr">D&eacute;ploiement d'un syst&egrave;me de surveillance pour 120 bus publics &agrave; Quito. &Eacute;conomies allant jusqu'&agrave; 50 000 $ par an par op&eacute;rateur gr&acirc;ce &agrave; l'optimisation des itin&eacute;raires et l'am&eacute;lioration des horaires.</p>
+        <p data-lang="es">Despliegue de un sistema de monitoreo para 120 buses p&uacute;blicos en Quito. Ahorros de hasta $50,000 por a&ntilde;o por operador mediante optimizaci&oacute;n de rutas y mejora de horarios.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-lang="en">Proof</span><span data-lang="fr">Preuve</span><span data-lang="es">Prueba</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Deployed across 120 buses in Quito's public transit system (2015&ndash;2017)</p>
+        <p data-lang="fr">D&eacute;ploy&eacute; sur 120 bus du r&eacute;seau de transport public de Quito (2015&ndash;2017)</p>
+        <p data-lang="es">Desplegado en 120 buses del sistema de transporte p&uacute;blico de Quito (2015&ndash;2017)</p>
+      </div>
+    </div>
+  </div></div></div>
 </div>
 
 <div class="proj-card">
-  <div class="proj-tag">LaTeX</div>
-  <h3>UGA Thesis Template</h3>
-  <p>Created a comprehensive LaTeX template for University Grenoble Alpes dissertations, cutting setup time for PhD candidates. Used by multiple students.</p>
-  <div class="proj-links"><a href="https://github.com/nicomagnet/template_UGA_manuscrit_ENG" target="_blank">GitHub →</a></div>
+  <div class="proj-card-header">
+    <div class="focus-card-top">
+      <div class="proj-tag" data-lang="en">UAV Energy</div><div class="proj-tag" data-lang="fr">&Eacute;nergie UAV</div><div class="proj-tag" data-lang="es">Energ&iacute;a UAV</div>
+      <span class="focus-num">06</span>
+    </div>
+    <h3 data-lang="en">Hylectric UAV Energy Simulation</h3><h3 data-lang="fr">Simulation &Eacute;nerg&eacute;tique de l'UAV Hybride Hylectric</h3><h3 data-lang="es">Simulaci&oacute;n Energ&eacute;tica del UAV H&iacute;brido Hylectric</h3>
+    <p data-lang="en">Energy consumption modeling for hybrid fixed-wing UAV with electric + gasoline turbine propulsion. Storage system sizing and performance simulation using MBSE methodology.</p>
+    <p data-lang="fr">Mod&eacute;lisation de la consommation &eacute;nerg&eacute;tique d'un UAV hybride &agrave; voilure fixe combinant propulsion &eacute;lectrique et turbine &agrave; essence. Dimensionnement du stockage et simulation des performances via MBSE.</p>
+    <p data-lang="es">Modelado del consumo energ&eacute;tico de un UAV h&iacute;brido de ala fija con propulsi&oacute;n el&eacute;ctrica y turbina de gasolina. Dimensionamiento del almacenamiento y simulaci&oacute;n de prestaciones mediante MBSE.</p>
+    <div class="proj-stat-strip">
+      <div class="proj-stat"><div class="proj-stat-number">E + T</div><div class="proj-stat-label"><span data-lang="en">Electric + turbine</span><span data-lang="fr">&Eacute;lectrique + turbine</span><span data-lang="es">El&eacute;ctrico + turbina</span></div></div>
+      <div class="proj-stat"><div class="proj-stat-number">&harr;</div><div class="proj-stat-label"><span data-lang="en">Hybrid propulsion</span><span data-lang="fr">Propulsion hybride</span><span data-lang="es">Propulsi&oacute;n h&iacute;brida</span></div></div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-lang="en">Tools &amp; Technologies</span><span data-lang="fr">Outils &amp; Technologies</span><span data-lang="es">Herramientas &amp; Tecnolog&iacute;as</span></div>
+      <div class="proj-section-body">
+        <div class="proj-tech-tags"><span class="proj-tech-tag">Simulink</span><span class="proj-tech-tag">MATLAB</span><span class="proj-tech-tag">Python</span><span class="proj-tech-tag">LabVIEW</span><span class="proj-tech-tag">MBSE</span></div>
+      </div>
+    </div>
+    <div class="proj-expand-trigger">
+      <span data-lang="en">Read more</span><span data-lang="fr">En savoir plus</span><span data-lang="es">Leer m&aacute;s</span>
+      <svg class="proj-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+    </div>
+  </div>
+  <div class="proj-deep-dive"><div class="proj-deep-dive-inner"><div class="proj-deep-dive-content">
+<!-- Engineering diagram: inline SVG, theme-aware -->
+    <div class="proj-image-slot">
+      <svg viewBox="0 0 320 180" role="img" aria-labelledby="fig-uav-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig-uav-title">Hybrid UAV powertrain: turbine, generator and Li-ion pack feeding a DC bus and propulsion motor</title>
+        <g font-family="Inter, system-ui, sans-serif">
+          <text x="160" y="12" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">Hybrid UAV powertrain</text>
+          <rect x="4" y="24" width="96" height="46" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="52" y="42" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">Turbine</text>
+          <text x="52" y="56" fill="var(--text-muted)" font-size="7" text-anchor="middle">Gasoline</text>
+          <line x1="100" y1="47" x2="108" y2="47" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M112 47l-5-3v6z" fill="var(--accent)"/>
+          <rect x="112" y="24" width="96" height="46" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="160" y="42" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">Generator</text>
+          <text x="160" y="56" fill="var(--text-muted)" font-size="7" text-anchor="middle">Conversion</text>
+          <rect x="220" y="24" width="96" height="46" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="268" y="42" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">Li-ion pack</text>
+          <text x="268" y="56" fill="var(--text-muted)" font-size="7" text-anchor="middle">Buffer</text>
+          <line x1="160" y1="70" x2="160" y2="98" stroke="var(--text)" stroke-width="1.2"/>
+          <path d="M160 103l-3.5-6h7z" fill="var(--text)"/>
+          <line x1="268" y1="70" x2="268" y2="98" stroke="var(--text)" stroke-width="1.2"/>
+          <path d="M268 103l-3.5-6h7z" fill="var(--text)"/>
+          <line x1="20" y1="106" x2="300" y2="106" stroke="var(--accent)" stroke-width="2"/>
+          <text x="70" y="100" fill="var(--accent)" font-size="7.5" font-weight="600" text-anchor="middle">DC bus</text>
+          <line x1="268" y1="106" x2="268" y2="112" stroke="var(--accent)" stroke-width="1.2"/>
+          <path d="M268 118l-3.5-6h7z" fill="var(--accent)"/>
+          <rect x="220" y="120" width="96" height="42" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="268" y="138" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">Motor</text>
+          <text x="268" y="152" fill="var(--text-muted)" font-size="7" text-anchor="middle">Propulsion</text>
+          <text x="160" y="174" fill="var(--text-muted)" font-size="7" text-anchor="middle">Turbine + generator + Li-ion pack &rarr; DC bus &rarr; motor</text>
+        </g>
+      </svg>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-lang="en">Challenge</span><span data-lang="fr">D&eacute;fi</span><span data-lang="es">Desaf&iacute;o</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Developing a high-altitude fixed-wing UAV with hybrid propulsion &mdash; electric motor, controller, and battery combined with a gasoline turbine. The challenge was finding the optimal balance between electrical components and turbine to achieve required speed and flight endurance.</p>
+        <p data-lang="fr">D&eacute;veloppement d'un UAV haute altitude &agrave; voilure fixe avec propulsion hybride &mdash; moteur &eacute;lectrique, contr&ocirc;leur et batterie combin&eacute;s avec une turbine &agrave; essence. Le d&eacute;fi &eacute;tait de trouver l'&eacute;quilibre optimal entre les composants &eacute;lectriques et la turbine pour atteindre la vitesse et l'autonomie de vol requises.</p>
+        <p data-lang="es">Desarrollo de un UAV de alta altitud de ala fija con propulsi&oacute;n h&iacute;brida &mdash; motor el&eacute;ctrico, controlador y bater&iacute;a combinados con una turbina de gasolina. El desaf&iacute;o era encontrar el equilibrio &oacute;ptimo entre los componentes el&eacute;ctricos y la turbina para lograr la velocidad y autonom&iacute;a de vuelo requeridas.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-lang="en">My Role</span><span data-lang="fr">Mon R&ocirc;le</span><span data-lang="es">Mi Rol</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">R&amp;D Engineer at the Laboratory of Fluid Mechanics and UAV, Barcelona. Focused on energy consumption analysis, system modeling and simulation, and storage system sizing for the hybrid UAV platform.</p>
+        <p data-lang="fr">Ing&eacute;nieur R&amp;D au Laboratoire de M&eacute;canique des Fluides et UAV, Barcelone. Concentr&eacute; sur l'analyse de consommation &eacute;nerg&eacute;tique, la mod&eacute;lisation et simulation du syst&egrave;me, et le dimensionnement du syst&egrave;me de stockage pour la plateforme UAV hybride.</p>
+        <p data-lang="es">Ingeniero I+D en el Laboratorio de M&eacute;cnica de Fluidos y UAV, Barcelona. Enfocado en el an&aacute;lisis de consumo energ&eacute;tico, modelado y simulaci&oacute;n del sistema, y dimensionamiento del sistema de almacenamiento para la plataforma UAV h&iacute;brida.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-lang="en">Approach</span><span data-lang="fr">Approche</span><span data-lang="es">Enfoque</span></div>
+      <div class="proj-section-body">
+        <ul class="proj-task-list">
+          <li data-lang="en">Conducted in-depth energy consumption analysis for fixed-wing UAVs, considering battery technologies and propulsion systems</li>
+          <li data-lang="fr">Analyse approfondie de la consommation &eacute;nerg&eacute;tique des drones &agrave; voilure fixe, en tenant compte des technologies de batteries et syst&egrave;mes de propulsion</li>
+          <li data-lang="es">An&aacute;lisis en profundidad del consumo energ&eacute;tico de drones de ala fija, considerando tecnolog&iacute;as de bater&iacute;as y sistemas de propulsi&oacute;n</li>
+          <li data-lang="en">Modeled and simulated the energy system in Simulink using MBSE methodology</li>
+          <li data-lang="fr">Mod&eacute;lisation et simulation du syst&egrave;me &eacute;nerg&eacute;tique en Simulink avec m&eacute;thodologie MBSE</li>
+          <li data-lang="es">Modelado y simulaci&oacute;n del sistema energ&eacute;tico en Simulink con metodolog&iacute;a MBSE</li>
+          <li data-lang="en">Sized the storage system balancing power consumption, weight, and flight autonomy using Python-based optimization</li>
+          <li data-lang="fr">Dimensionnement du syst&egrave;me de stockage en &eacute;quilibrant consommation, poids et autonomie de vol par optimisation Python</li>
+          <li data-lang="es">Dimensionamiento del sistema de almacenamiento equilibrando consumo de energ&iacute;a, peso y autonom&iacute;a de vuelo con optimizaci&oacute;n en Python</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-lang="en">Results &amp; Impact</span><span data-lang="fr">R&eacute;sultats &amp; Impact</span><span data-lang="es">Resultados &amp; Impacto</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Completed energy simulation and storage sizing for the hybrid UAV, providing a validated model for component selection and performance prediction. Contributed to the overall project through MBSE methodology.</p>
+        <p data-lang="fr">Simulation &eacute;nerg&eacute;tique et dimensionnement du stockage termin&eacute;s pour l'UAV hybride, fournissant un mod&egrave;le valid&eacute; pour la s&eacute;lection de composants et la pr&eacute;diction de performance. Contribution au projet global via la m&eacute;thodologie MBSE.</p>
+        <p data-lang="es">Simulaci&oacute;n energ&eacute;tica y dimensionamiento de almacenamiento completados para el UAV h&iacute;brido, proporcionando un modelo validado para selecci&oacute;n de componentes y predicci&oacute;n de rendimiento. Contribuci&oacute;n al proyecto global mediante metodolog&iacute;a MBSE.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-lang="en">Proof</span><span data-lang="fr">Preuve</span><span data-lang="es">Prueba</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Research project &mdash; Laboratory of Fluid Mechanics and UAV, Barcelona (2018)</p>
+        <p data-lang="fr">Projet de recherche &mdash; Laboratoire de M&eacute;canique des Fluides et UAV, Barcelone (2018)</p>
+        <p data-lang="es">Proyecto de investigaci&oacute;n &mdash; Laboratorio de M&eacute;cnica de Fluidos y UAV, Barcelona (2018)</p>
+      </div>
+    </div>
+  </div></div></div>
 </div>
 
+<div class="proj-card">
+  <div class="proj-card-header">
+    <div class="focus-card-top">
+      <div class="proj-tag" data-lang="en">Renewable Energy</div><div class="proj-tag" data-lang="fr">&Eacute;nergie Renouvelable</div><div class="proj-tag" data-lang="es">Energ&iacute;a Renovable</div>
+      <span class="focus-num">07</span>
+    </div>
+    <h3 data-lang="en">Collective PV Production Study</h3><h3 data-lang="fr">&Eacute;tude de Production PV Collective</h3><h3 data-lang="es">Estudio de Producci&oacute;n PV Colectiva</h3>
+    <p data-lang="en">Technical-economic feasibility study for community photovoltaic energy production in Vercors, France. PV production estimation, energy consumption analysis, and financial viability assessment (&euro;175K project).</p>
+    <p data-lang="fr">&Eacute;tude de faisabilit&eacute; technico-&eacute;conomique pour la production photovolta&iuml;que collective dans le Vercors, France. Estimation de production PV, analyse de consommation et &eacute;valuation de viabilit&eacute; financi&egrave;re (projet de 175 K&euro;).</p>
+    <p data-lang="es">Estudio de viabilidad t&eacute;cnico-econ&oacute;mica para la producci&oacute;n fotovoltaica comunitaria en Vercors, Francia. Estimaci&oacute;n de producci&oacute;n PV, an&aacute;lisis de consumo y evaluaci&oacute;n de viabilidad financiera (proyecto de 175 K&euro;).</p>
+    <div class="proj-stat-strip">
+      <div class="proj-stat"><div class="proj-stat-number">&euro;175K</div><div class="proj-stat-label"><span data-lang="en">Project budget</span><span data-lang="fr">Budget du projet</span><span data-lang="es">Presupuesto del proyecto</span></div></div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-lang="en">Tools &amp; Technologies</span><span data-lang="fr">Outils &amp; Technologies</span><span data-lang="es">Herramientas &amp; Tecnolog&iacute;as</span></div>
+      <div class="proj-section-body">
+        <div class="proj-tech-tags"><span class="proj-tech-tag">Python</span><span class="proj-tech-tag">MATLAB</span><span class="proj-tech-tag">PV Analysis</span></div>
+      </div>
+    </div>
+    <div class="proj-expand-trigger">
+      <span data-lang="en">Read more</span><span data-lang="fr">En savoir plus</span><span data-lang="es">Leer m&aacute;s</span>
+      <svg class="proj-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+    </div>
+  </div>
+  <div class="proj-deep-dive"><div class="proj-deep-dive-inner"><div class="proj-deep-dive-content">
+<!-- Engineering diagram: inline SVG, theme-aware -->
+    <div class="proj-image-slot">
+      <svg viewBox="0 0 320 130" role="img" aria-labelledby="fig-pv-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig-pv-title">Solar irradiance feeding a PV array and loss model, then a community load and financial model</title>
+        <g font-family="Inter, system-ui, sans-serif">
+          <text x="160" y="12" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">Collective PV feasibility model</text>
+          <circle cx="26" cy="58" r="10" fill="none" stroke="var(--accent)" stroke-width="1.5"/>
+          <g stroke="var(--accent)" stroke-width="1.1">
+            <line x1="26" y1="40" x2="26" y2="45"/>
+            <line x1="26" y1="71" x2="26" y2="76"/>
+            <line x1="8" y1="58" x2="13" y2="58"/>
+            <line x1="39" y1="58" x2="44" y2="58"/>
+            <line x1="13" y1="45" x2="17" y2="49"/>
+            <line x1="35" y1="67" x2="39" y2="71"/>
+            <line x1="39" y1="45" x2="35" y2="49"/>
+            <line x1="17" y1="67" x2="13" y2="71"/>
+          </g>
+          <text x="26" y="88" fill="var(--text-muted)" font-size="7" text-anchor="middle">Solar irradiance</text>
+          <line x1="42" y1="58" x2="50" y2="58" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M54 58l-5-3v6z" fill="var(--accent)"/>
+          <rect x="56" y="30" width="110" height="58" rx="6" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="111" y="48" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">PV array</text>
+          <text x="111" y="62" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">&amp; loss model</text>
+          <text x="111" y="76" fill="var(--text-muted)" font-size="7" text-anchor="middle">Production estimate</text>
+          <line x1="166" y1="59" x2="174" y2="59" stroke="var(--accent)" stroke-width="1.1"/>
+          <path d="M178 59l-5-3v6z" fill="var(--accent)"/>
+          <rect x="180" y="30" width="136" height="58" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="248" y="48" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">Community load</text>
+          <text x="248" y="62" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">&amp; financial model</text>
+          <text x="248" y="78" fill="var(--accent)" font-size="10" font-weight="700" text-anchor="middle">&euro;175K</text>
+          <text x="160" y="114" fill="var(--text-muted)" font-size="7.5" text-anchor="middle">Vercors, France &middot; 2018</text>
+        </g>
+      </svg>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-lang="en">Challenge</span><span data-lang="fr">D&eacute;fi</span><span data-lang="es">Desaf&iacute;o</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">The Vercors community in France needed a technical-economic feasibility study for collective photovoltaic energy production. The project, with a budget of &euro;175,000, required assessing whether community-scale solar was viable &mdash; both technically and financially.</p>
+        <p data-lang="fr">La communaut&eacute; de Vercors en France n&eacute;cessitait une &eacute;tude technico-&eacute;conomique pour la production collective d'&eacute;nergie photovolta&iuml;que. Le projet, dot&eacute; d'un budget de 175 000 &euro;, devait &eacute;valuer la viabilit&eacute; d'un projet solaire &agrave; l'&eacute;chelle communautaire &mdash; tant sur le plan technique que financier.</p>
+        <p data-lang="es">La comunidad de Vercors en Francia necesitaba un estudio t&eacute;cnico-econ&oacute;mico para la producci&oacute;n colectiva de energ&iacute;a fotovoltaica. El proyecto, con un presupuesto de 175 000 &eacute;, deb&iacute;a evaluar la viabilidad de un proyecto solar a escala comunitaria &mdash; tanto t&eacute;cnica como financieramente.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-lang="en">My Role</span><span data-lang="fr">Mon R&ocirc;le</span><span data-lang="es">Mi Rol</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Engineer in a company&ndash;university collaboration at Centrales Villageoises. Responsible for PV production estimation, energy consumption analysis, and financial viability assessment under French law.</p>
+        <p data-lang="fr">Ing&eacute;nieur dans une collaboration entreprise&ndash;universit&eacute; &agrave; Centrales Villageoises. Responsable de l'estimation de production PV, de l'analyse de consommation &eacute;nerg&eacute;tique et de l'&eacute;valuation de la viabilit&eacute; financi&egrave;re selon la loi fran&ccedil;aise.</p>
+        <p data-lang="es">Ingeniero en una colaboraci&oacute;n empresa&ndash;universidad en Centrales Villageoises. Responsable de la estimaci&oacute;n de producci&oacute;n PV, an&aacute;lisis de consumo energ&eacute;tico y evaluaci&oacute;n de viabilidad financiera bajo la ley francesa.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-lang="en">Approach</span><span data-lang="fr">Approche</span><span data-lang="es">Enfoque</span></div>
+      <div class="proj-section-body">
+        <ul class="proj-task-list">
+          <li data-lang="en">Estimated annual PV production and calculated system losses for the installations</li>
+          <li data-lang="fr">Estimation de la production annuelle PV et calcul des pertes du syst&egrave;me</li>
+          <li data-lang="es">Estimaci&oacute;n de producci&oacute;n PV anual y c&aacute;lculo de p&eacute;rdidas del sistema</li>
+          <li data-lang="en">Analyzed regional energy consumption patterns using Python for feasibility assessment</li>
+          <li data-lang="fr">Analyse des sch&eacute;mas de consommation &eacute;nerg&eacute;tique r&eacute;gionale avec Python pour l'&eacute;valuation de faisabilit&eacute;</li>
+          <li data-lang="es">An&aacute;lisis de patrones de consumo energ&eacute;tico regional con Python para evaluaci&oacute;n de viabilidad</li>
+          <li data-lang="en">Conducted comprehensive financial analysis to determine project viability under French law</li>
+          <li data-lang="fr">&Eacute;tude financi&egrave;re compl&egrave;te pour d&eacute;terminer la viabilit&eacute; du projet selon la loi fran&ccedil;aise</li>
+          <li data-lang="es">Estudio financiero completo para determinar la viabilidad del proyecto bajo la ley francesa</li>
+          <li data-lang="en">Collaborated with a multidisciplinary team to ensure accuracy and relevance of the study</li>
+          <li data-lang="fr">Collaboration avec une &eacute;quipe pluridisciplinaire pour garantir la pr&eacute;cision et la pertinence de l'&eacute;tude</li>
+          <li data-lang="es">Colaboraci&oacute;n con un equipo multidisciplinario para garantizar la precisi&oacute;n y relevancia del estudio</li>
+        </ul>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-lang="en">Results &amp; Impact</span><span data-lang="fr">R&eacute;sultats &amp; Impact</span><span data-lang="es">Resultados &amp; Impacto</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Delivered a comprehensive feasibility assessment for a community-scale solar project in the Vercors, covering technical production estimates, loss analysis, and financial viability &mdash; informing the decision to proceed with a &euro;175,000 investment.</p>
+        <p data-lang="fr">Livraison d'une &eacute;valuation de faisabilit&eacute; compl&egrave;te pour un projet solaire &agrave; l'&eacute;chelle communautaire dans le Vercors, couvrant les estimations de production, l'analyse des pertes et la viabilit&eacute; financi&egrave;re &mdash; orientant la d&eacute;cision d'investir 175 000 &euro;.</p>
+        <p data-lang="es">Entrega de una evaluaci&oacute;n de viabilidad integral para un proyecto solar a escala comunitaria en Vercors, cubriendo estimaciones de producci&oacute;n, an&aacute;lisis de p&eacute;rdidas y viabilidad financiera &mdash; orientando la decisi&oacute;n de invertir 175 000 &eacute;.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-lang="en">Proof</span><span data-lang="fr">Preuve</span><span data-lang="es">Prueba</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Technical-economic study &mdash; Centrales Villageoises, Vercors, France (2018)</p>
+        <p data-lang="fr">&Eacute;tude technico-&eacute;conomique &mdash; Centrales Villageoises, Vercors, France (2018)</p>
+        <p data-lang="es">Estudio t&eacute;cnico-econ&oacute;mico &mdash; Centrales Villageoises, Vercors, Francia (2018)</p>
+      </div>
+    </div>
+  </div></div></div>
+</div>
+
+<div class="proj-card">
+  <div class="proj-card-header">
+    <div class="focus-card-top">
+      <div class="proj-tag" data-lang="en">LaTeX</div><div class="proj-tag" data-lang="fr">LaTeX</div><div class="proj-tag" data-lang="es">LaTeX</div>
+      <span class="focus-num">08</span>
+    </div>
+    <h3 data-lang="en">UGA Thesis Template</h3><h3 data-lang="fr">Mod&egrave;le de Th&egrave;se UGA</h3><h3 data-lang="es">Plantilla de Tesis UGA</h3>
+    <p data-lang="en">Created a comprehensive LaTeX template for University Grenoble Alpes dissertations, cutting setup time for PhD candidates. Used by multiple students.</p>
+    <p data-lang="fr">Cr&eacute;ation d'un mod&egrave;le LaTeX complet pour les th&egrave;ses de l'Universit&eacute; Grenoble Alpes, r&eacute;duisant le temps de mise en place des doctorants. Utilis&eacute; par plusieurs &eacute;tudiants.</p>
+    <p data-lang="es">Creaci&oacute;n de una plantilla LaTeX completa para las tesis de la Universit&eacute; Grenoble Alpes, reduciendo el tiempo de configuraci&oacute;n de los doctorandos. Utilizada por varios estudiantes.</p>
+    <div class="proj-links"><a href="https://github.com/nicomagnet/template_UGA_manuscrit_ENG" target="_blank">GitHub &rarr;</a></div>
+    <div class="proj-stat-strip">
+      <div class="proj-stat"><div class="proj-stat-number">LaTeX</div><div class="proj-stat-label"><span data-lang="en">Open-source template</span><span data-lang="fr">Mod&egrave;le open-source</span><span data-lang="es">Plantilla de c&oacute;digo abierto</span></div></div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg><span data-lang="en">Tools &amp; Technologies</span><span data-lang="fr">Outils &amp; Technologies</span><span data-lang="es">Herramientas &amp; Tecnolog&iacute;as</span></div>
+      <div class="proj-section-body">
+        <div class="proj-tech-tags"><span class="proj-tech-tag">LaTeX</span></div>
+      </div>
+    </div>
+    <div class="proj-expand-trigger">
+      <span data-lang="en">Read more</span><span data-lang="fr">En savoir plus</span><span data-lang="es">Leer m&aacute;s</span>
+      <svg class="proj-chevron" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>
+    </div>
+  </div>
+  <div class="proj-deep-dive"><div class="proj-deep-dive-inner"><div class="proj-deep-dive-content">
+<!-- Engineering diagram: inline SVG, theme-aware -->
+    <div class="proj-image-slot">
+      <svg viewBox="0 0 320 172" role="img" aria-labelledby="fig-latex-title" xmlns="http://www.w3.org/2000/svg">
+        <title id="fig-latex-title">Modular LaTeX dissertation architecture compiling frontmatter, chapters, BibTeX and appendices into a PDF</title>
+        <g font-family="Inter, system-ui, sans-serif">
+          <text x="160" y="12" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">Modular LaTeX dissertation</text>
+          <rect x="90" y="20" width="140" height="28" rx="6" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="160" y="38" fill="var(--text)" font-size="9" font-weight="600" text-anchor="middle">UGA manuscript</text>
+          <line x1="160" y1="48" x2="160" y2="66" stroke="var(--border)" stroke-width="1.2"/>
+          <line x1="40" y1="66" x2="280" y2="66" stroke="var(--border)" stroke-width="1.2"/>
+          <line x1="40" y1="66" x2="40" y2="76" stroke="var(--border)" stroke-width="1.2"/>
+          <line x1="120" y1="66" x2="120" y2="76" stroke="var(--border)" stroke-width="1.2"/>
+          <line x1="200" y1="66" x2="200" y2="76" stroke="var(--border)" stroke-width="1.2"/>
+          <line x1="280" y1="66" x2="280" y2="76" stroke="var(--border)" stroke-width="1.2"/>
+          <rect x="8" y="76" width="64" height="32" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="40" y="95" fill="var(--text)" font-size="7.5" font-weight="600" text-anchor="middle">Frontmatter</text>
+          <rect x="88" y="76" width="64" height="32" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="120" y="95" fill="var(--text)" font-size="7.5" font-weight="600" text-anchor="middle">Chapters</text>
+          <rect x="168" y="76" width="64" height="32" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="200" y="95" fill="var(--text)" font-size="7.5" font-weight="600" text-anchor="middle">BibTeX</text>
+          <rect x="248" y="76" width="64" height="32" rx="5" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+          <text x="280" y="95" fill="var(--text)" font-size="7.5" font-weight="600" text-anchor="middle">Appendices</text>
+          <path d="M40 108V124H280M120 108V124M200 108V124M160 124V134" fill="none" stroke="var(--accent)" stroke-width="1.2"/>
+          <path d="M160 140l-3.5-6h7z" fill="var(--accent)"/>
+          <rect x="100" y="142" width="120" height="24" rx="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="1.2"/>
+          <text x="160" y="158" fill="var(--text)" font-size="8.5" font-weight="600" text-anchor="middle">Compiled PDF</text>
+        </g>
+      </svg>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span data-lang="en">Challenge</span><span data-lang="fr">D&eacute;fi</span><span data-lang="es">Desaf&iacute;o</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">PhD candidates at Universit&eacute; Grenoble Alpes spent excessive time setting up their dissertation formatting instead of focusing on research.</p>
+        <p data-lang="fr">Les doctorants de l'Universit&eacute; Grenoble Alpes perdaient un temps consid&eacute;rable &agrave; configurer le formatage de leur th&egrave;se au lieu de se concentrer sur la recherche.</p>
+        <p data-lang="es">Los doctorantes de la Universit&eacute; Grenoble Alpes perd&iacute;an tiempo excesivo configurando el formato de su tesis en lugar de centrarse en la investigaci&oacute;n.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-lang="en">My Role</span><span data-lang="fr">Mon R&ocirc;le</span><span data-lang="es">Mi Rol</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Creator and maintainer of an open-source LaTeX template for UGA doctoral dissertations.</p>
+        <p data-lang="fr">Cr&eacute;ateur et mainteneur d'un mod&egrave;le LaTeX open-source pour les th&egrave;ses doctorales de l'UGA.</p>
+        <p data-lang="es">Creador y mantenedor de una plantilla LaTeX de c&oacute;digo abierto para disertaciones doctorales de la UGA.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg><span data-lang="en">Approach</span><span data-lang="fr">Approche</span><span data-lang="es">Enfoque</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Designed a comprehensive LaTeX template covering all UGA formatting requirements &mdash; title page, abstract, chapters, bibliography, and appendices &mdash; in a single, ready-to-use repository.</p>
+        <p data-lang="fr">Conception d'un mod&egrave;le LaTeX complet couvrant toutes les exigences de formatage de l'UGA &mdash; page de titre, r&eacute;sum&eacute;, chapitres, bibliographie et annexes &mdash; dans un d&eacute;p&ocirc;t pr&ecirc;t &agrave; l'emploi.</p>
+        <p data-lang="es">Dise&ntilde;o de una plantilla LaTeX completa que cubre todos los requisitos de formato de la UGA &mdash; portada, resumen, cap&iacute;tulos, bibliograf&iacute;a y ap&eacute;ndices &mdash; en un repositorio listo para usar.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-lang="en">Results &amp; Impact</span><span data-lang="fr">R&eacute;sultats &amp; Impact</span><span data-lang="es">Resultados &amp; Impacto</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en">Significantly reduced dissertation setup time. Adopted by multiple PhD students at Universit&eacute; Grenoble Alpes.</p>
+        <p data-lang="fr">R&eacute;duction significative du temps de configuration des th&egrave;ses. Adopt&eacute; par plusieurs doctorants de l'Universit&eacute; Grenoble Alpes.</p>
+        <p data-lang="es">Reducci&oacute;n significativa del tiempo de configuraci&oacute;n de tesis. Adoptado por m&uacute;ltiples doctorandos de la Universit&eacute; Grenoble Alpes.</p>
+      </div>
+    </div>
+    <div class="proj-section">
+      <div class="proj-section-title"><svg class="proj-section-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg><span data-lang="en">Proof</span><span data-lang="fr">Preuve</span><span data-lang="es">Prueba</span></div>
+      <div class="proj-section-body">
+        <p data-lang="en"><a class="proj-proof-link" href="https://github.com/nicomagnet/template_UGA_manuscrit_ENG" target="_blank">GitHub Repository &rarr;</a></p>
+        <p data-lang="fr"><a class="proj-proof-link" href="https://github.com/nicomagnet/template_UGA_manuscrit_ENG" target="_blank">D&eacute;p&ocirc;t GitHub &rarr;</a></p>
+        <p data-lang="es"><a class="proj-proof-link" href="https://github.com/nicomagnet/template_UGA_manuscrit_ENG" target="_blank">Repositorio GitHub &rarr;</a></p>
+      </div>
+    </div>
+  </div></div></div>
+</div>
+
+</div>
 </div>
 </section>
-<footer class="footer"><div class="container"><p>© 2026 Nicolas MAGNE TANG — <a href="index.html" data-lang="en">Back to Home</a><a href="index.html" data-lang="fr">Retour à l'accueil</a><a href="index.html" data-lang="es">Volver al Inicio</a></p></div></footer>
+<footer class="footer"><div class="container"><p>&copy; 2026 Nicolas MAGNE TANG &mdash; <a href="index.html" data-lang="en">Back to Home</a><a href="index.html" data-lang="fr">Retour &agrave; l'accueil</a><a href="index.html" data-lang="es">Volver al Inicio</a></p></div></footer>
 
+<noscript><style>.proj-expand-trigger{display:none}</style></noscript>
 <script src="lang.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var cards=document.querySelectorAll('.proj-card');
+  for(var i=0;i<cards.length;i++){
+    (function(card){
+      var header=card.querySelector('.proj-card-header');
+      if(!header)return;
+      header.addEventListener('click',function(e){
+        if(e.target.closest('a'))return;
+        var wasExpanded=card.classList.contains('expanded');
+        for(var j=0;j<cards.length;j++)cards[j].classList.remove('expanded');
+        if(!wasExpanded)card.classList.add('expanded');
+      });
+    })(cards[i]);
+  }
+});
+</script>
 </body>
 </html>
